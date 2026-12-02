@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">focuskrle</string>
+    <string name="accessibility_service_label">focuskrle Blocker</string>
+    <string name="accessibility_service_description">Detects distracting apps, Reels, Shorts, and Spotlight feeds so focuskrle can enforce your daily limits and strict focus sessions.</string>
+    <string name="notif_channel_name">Screen Time Monitor</string>
+    <string name="notif_channel_desc">Ongoing notification showing today\'s screen time, top app, and focus time.</string>
+</resources>
