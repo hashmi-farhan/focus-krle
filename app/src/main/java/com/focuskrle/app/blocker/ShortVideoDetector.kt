@@ -15,7 +15,8 @@ data class BrowserInspection(
 
 data class YouTubeInspection(
     val visibleText: String,
-    val isVideoOrSearchScreen: Boolean,
+    val isVideoWatchScreen: Boolean,
+    val isSearchScreen: Boolean,
     val fingerprint: String
 )
 
@@ -35,7 +36,10 @@ object ShortVideoDetector {
         "org.mozilla.firefox_beta",
         "org.mozilla.fenix",
         "org.mozilla.focus",
+        "org.mozilla.klar",
         "com.microsoft.emmx",
+        "com.microsoft.bing",
+        "com.google.android.googlequicksearchbox",
         "com.brave.browser",
         "com.brave.browser_beta",
         "com.opera.browser",
@@ -47,7 +51,9 @@ object ShortVideoDetector {
         "com.vivaldi.browser",
         "com.UCMobile.intl",
         "com.mi.globalbrowser",
+        "com.android.browser",
         "com.heytap.browser",
+        "com.vivo.browser",
         "com.yandex.browser",
         "com.ecosia.android",
         "org.torproject.torbrowser"
@@ -64,7 +70,8 @@ object ShortVideoDetector {
         "search_box",
         "search_src_text",
         "url_edit",
-        "input_url"
+        "input_url",
+        "url_text"
     )
 
     private val YOUTUBE_PACKAGES = setOf(
@@ -76,7 +83,14 @@ object ShortVideoDetector {
     private var dynamicBrowserCache: Set<String>? = null
 
     fun isBrowserPackage(context: Context, packageName: String): Boolean {
-        if (packageName in KNOWN_BROWSER_PACKAGES) return true
+        val low = packageName.lowercase()
+        if (low in KNOWN_BROWSER_PACKAGES) return true
+        if (low.contains("browser") || low.contains("firefox") || low.contains("mozilla") ||
+            low.contains("opera") || low.contains("chrome") || low.contains("brave") ||
+            low.contains("duckduckgo") || low.contains("vivaldi")
+        ) {
+            return true
+        }
         val cached = dynamicBrowserCache ?: loadInstalledBrowsers(context).also { dynamicBrowserCache = it }
         return packageName in cached
     }
@@ -169,43 +183,60 @@ object ShortVideoDetector {
     }
 
     /**
-     * Works across ALL browsers (Chrome, Brave, Firefox, Opera, Edge, DuckDuckGo, Samsung, etc.)
-     * by scanning URL/search EditTexts AND visible page titles/text/WebView nodes.
+     * Inspects ALL provided root nodes (rootInActiveWindow + all interactive windows)
+     * plus live event text, covering Firefox (GeckoView), Opera, Chrome, Brave, Edge, Google Search, etc.
      */
-    fun inspectBrowserScreen(root: AccessibilityNodeInfo?): BrowserInspection {
-        if (root == null) return BrowserInspection("", "", null)
-        val queue = ArrayDeque<Pair<AccessibilityNodeInfo, Int>>()
-        queue.add(root to 0)
-        var scanned = 0
-        val urlParts = ArrayList<String>(4)
-        val pageParts = ArrayList<String>(24)
+    fun inspectBrowserRoots(
+        roots: List<AccessibilityNodeInfo>,
+        eventText: String = ""
+    ): BrowserInspection {
+        val urlParts = ArrayList<String>(6)
+        val pageParts = ArrayList<String>(36)
 
-        while (queue.isNotEmpty() && scanned < 240) {
-            val (node, depth) = queue.removeFirst()
-            scanned++
+        if (eventText.isNotBlank()) {
+            urlParts.add(eventText)
+        }
 
-            val viewId = node.viewIdResourceName?.lowercase().orEmpty()
-            val cls = node.className?.toString()?.lowercase().orEmpty()
-            val text = node.text?.toString()?.trim().orEmpty()
-            val desc = node.contentDescription?.toString()?.trim().orEmpty()
+        for (root in roots) {
+            val queue = ArrayDeque<Pair<AccessibilityNodeInfo, Int>>()
+            queue.add(root to 0)
+            var scanned = 0
 
-            val isUrlOrInput = URL_OR_SEARCH_ID_TOKENS.any { viewId.contains(it) } ||
-                cls.contains("edittext")
+            while (queue.isNotEmpty() && scanned < 220) {
+                val (node, depth) = queue.removeFirst()
+                scanned++
 
-            if (isUrlOrInput && text.isNotEmpty()) {
-                urlParts.add(text)
-            }
+                val viewId = node.viewIdResourceName?.lowercase().orEmpty()
+                val cls = node.className?.toString()?.lowercase().orEmpty()
+                val text = node.text?.toString()?.trim().orEmpty()
+                val desc = node.contentDescription?.toString()?.trim().orEmpty()
+                val hint = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    node.hintText?.toString()?.trim().orEmpty()
+                } else ""
 
-            if (text.length >= 3 && pageParts.size < 24) {
-                pageParts.add(text)
-            } else if (desc.length >= 4 && pageParts.size < 24) {
-                pageParts.add(desc)
-            }
+                val isUrlOrInput = URL_OR_SEARCH_ID_TOKENS.any { viewId.contains(it) } ||
+                    cls.contains("edittext") ||
+                    node.isEditable
 
-            if (depth < 16) {
-                for (i in 0 until node.childCount) {
-                    val child = node.getChild(i) ?: continue
-                    queue.add(child to (depth + 1))
+                if (isUrlOrInput && text.isNotEmpty()) {
+                    urlParts.add(text)
+                }
+
+                if (text.length >= 3 && pageParts.size < 36) {
+                    pageParts.add(text)
+                }
+                if (desc.length >= 3 && pageParts.size < 36) {
+                    pageParts.add(desc)
+                }
+                if (hint.length >= 4 && !isUrlOrInput && pageParts.size < 36) {
+                    pageParts.add(hint)
+                }
+
+                if (depth < 18) {
+                    for (i in 0 until node.childCount) {
+                        val child = node.getChild(i) ?: continue
+                        queue.add(child to (depth + 1))
+                    }
                 }
             }
         }
@@ -224,14 +255,15 @@ object ShortVideoDetector {
     }
 
     fun inspectYouTubeScreen(root: AccessibilityNodeInfo?): YouTubeInspection {
-        if (root == null) return YouTubeInspection("", false, "")
+        if (root == null) return YouTubeInspection("", false, false, "")
         val queue = ArrayDeque<Pair<AccessibilityNodeInfo, Int>>()
         queue.add(root to 0)
         var scanned = 0
-        val texts = ArrayList<String>(28)
-        var hasVideoOrSearch = false
+        val texts = ArrayList<String>(30)
+        var isWatch = false
+        var isSearch = false
 
-        while (queue.isNotEmpty() && scanned < 220) {
+        while (queue.isNotEmpty() && scanned < 240) {
             val (node, depth) = queue.removeFirst()
             scanned++
 
@@ -239,24 +271,26 @@ object ShortVideoDetector {
             val text = node.text?.toString()?.trim().orEmpty()
             val desc = node.contentDescription?.toString()?.trim().orEmpty()
 
-            if (viewId.contains("watch_") ||
-                viewId.contains("player") ||
+            if (viewId.contains("watch_player") ||
+                viewId.contains("player_view") ||
                 viewId.contains("video_metadata") ||
-                viewId.contains("search_edit") ||
-                viewId.contains("title") ||
-                viewId.contains("channel") ||
-                viewId.contains("comment")
+                viewId.contains("watch_while_time_bar") ||
+                viewId.contains("engagement_panel") ||
+                viewId.contains("comments")
             ) {
-                hasVideoOrSearch = true
+                isWatch = true
+            }
+            if (viewId.contains("search_edit") || viewId.contains("search_box")) {
+                isSearch = true
             }
 
-            if (text.length in 3..140 && texts.size < 28) {
+            if (text.length in 3..140 && texts.size < 30) {
                 texts.add(text)
-            } else if (desc.length in 6..140 && texts.size < 28) {
+            } else if (desc.length in 6..140 && texts.size < 30) {
                 texts.add(desc)
             }
 
-            if (depth < 15) {
+            if (depth < 16) {
                 for (i in 0 until node.childCount) {
                     val child = node.getChild(i) ?: continue
                     queue.add(child to (depth + 1))
@@ -266,6 +300,6 @@ object ShortVideoDetector {
 
         val joined = texts.joinToString(" · ")
         val fp = texts.take(3).joinToString("|")
-        return YouTubeInspection(joined, hasVideoOrSearch, fp)
+        return YouTubeInspection(joined, isWatch, isSearch, fp)
     }
 }

@@ -23,34 +23,36 @@ data class ClassificationResult(
 
 object ContentClassifier {
 
-    // Comprehensive explicit + adult site + soft-porn + Hindi/English slang tokens
     private val HARD_ADULT_TOKENS = listOf(
-        "porn", "pornhub", "xvideos", "xnxx", "xhamster", "redtube", "youporn",
+        "porn", "pornhub", "xvideos", "xnxx", "xhamster", "redtube", "youporn", "tube8",
+        "spankbang", "eporner", "hqporner", "txxx", "hclips", "voyeurhit", "sunporno",
         "onlyfans", "fansly", "chaturbate", "stripchat", "livejasmin", "bongacams",
         "cam4", "myfreecams", "brazzers", "bangbros", "naughtyamerica", "realitykings",
-        "blacked", "hentai", "rule34", "nhentai", "hanime", "nsfw", "xxx",
-        "pussy", "vagina", "clitoris", "cock", "penis", "blowjob", "handjob",
+        "blacked", "tushy", "vixen", "hentai", "rule34", "nhentai", "hanime", "nsfw", "xxx",
+        "pussy", "vagina", "clitoris", "vulva", "cock", "penis", "blowjob", "handjob",
         "rimjob", "footjob", "deepthroat", "creampie", "cumshot", "facial", "bukkake",
-        "orgasm", "masturbat", "dildo", "vibrator", "bdsm", "bondage", "femdom",
-        "boobs", "tits", "titties", "nipple", "cleavage", "cameltoe", "upskirt",
-        "erotic", "erotica", "softcore", "hardcore", "nude", "nudes", "naked",
-        "stripper", "striptease", "sexvideo", "sex video", "sex chat", "sexchat",
-        "sexcam", "camgirl", "escort", "callgirl", "prostitute", "threesome",
-        "gangbang", "milf", "gilf", "stepmom", "stepsis", "incest", "taboo sex",
-        "bhabhi sex", "desi sex", "indian sex", "mallu sex", "aunty sex", "ullu",
-        "altbalaji", "kooku", "hotshots", "nuefliks", "feneum", "mastreet",
-        "chut", "lund", "randi", "bhosdi", "gaand", "suhaagraat", "suhagrat",
-        "xmaster", "xvid", "fap", "fapping", "jerk off", "horny", "slut", "whore"
+        "orgasm", "masturbat", "dildo", "vibrator", "bdsm", "bondage", "femdom", "anal sex",
+        "boobs", "tits", "titties", "nipple", "cleavage", "cameltoe", "upskirt", "cuckold",
+        "erotic", "erotica", "softcore", "hardcore", "nude", "nudes", "naked", "undress",
+        "cloth remover", "deepnude", "ai nude", "stripper", "striptease",
+        "sexvideo", "sex video", "sex chat", "sexchat", "sexcam", "camgirl", "escort",
+        "callgirl", "prostitute", "threesome", "gangbang", "milf", "gilf", "stepmom",
+        "stepsis", "incest", "taboo sex", "blue film", "antarvasna", "savita bhabhi",
+        "velamma", "mastram", "kamasutra", "kamsutra", "bhabhi sex", "desi sex",
+        "indian sex", "mallu sex", "aunty sex", "ullu", "altbalaji", "kooku", "hotshots",
+        "nuefliks", "feneum", "mastreet", "chut", "lund", "randi", "bhosdi", "gaand",
+        "suhaagraat", "suhagrat", "xmaster", "xvid", "fap", "fapping", "jerk off",
+        "horny", "slut", "whore", "lesbian sex", "gay porn", "18+ video", "adult video"
     )
 
-    // Context combinations for soft-porn / suggestive queries like "cute girl pussy", "hot girl bikini video"
     private val SUGGESTIVE_ADJ = setOf(
         "hot", "sexy", "cute", "bold", "uncut", "wet", "horny", "dirty", "naughty",
         "busty", "curvy", "thick", "teen", "college", "desi", "indian", "pakistani",
         "korean", "russian", "japanese", "bhabhi", "aunty", "girl", "girls", "babe",
         "babes", "woman", "women", "bikini", "lingerie", "bra", "panty", "panties",
         "bedroom", "bathroom", "shower", "massage", "kissing", "romance", "makeout",
-        "leaked", "mms", "scandal", "private", "viral"
+        "leaked", "mms", "scandal", "private", "viral", "18+", "adult", "sensual",
+        "steamy", "seductive", "intimate", "topless", "braless"
     )
 
     private val SUGGESTIVE_NOUN = setOf(
@@ -58,7 +60,8 @@ object ContentClassifier {
         "butt", "booty", "bikini", "lingerie", "bra", "panty", "panties", "cleavage",
         "kiss", "kissing", "romance", "uncut", "webseries", "web series", "mms",
         "leaked", "scandal", "strip", "twerk", "seductive", "seduce", "intimate",
-        "hot scene", "bed scene", "bed", "shower", "bath", "massage", "porn", "xxx"
+        "hot scene", "bed scene", "bed", "shower", "bath", "massage", "porn", "xxx",
+        "video", "videos", "pic", "pics", "photo", "photos", "clip", "clips"
     )
 
     private val STUDY_KEYWORDS = Regex(
@@ -66,8 +69,13 @@ object ContentClassifier {
         RegexOption.IGNORE_CASE
     )
 
+    private val GENERAL_EDU_SIGNALS = Regex(
+        "(learn|explained|explanation|chapter|class|question|solution|concept|definition|theorem|formula|code|coding|programming|university|college|professor|sir|ma'am|academy|institute|coaching|mock test|practice|worksheet|assignment|homework|science|history|grammar|english speaking|vocabulary|interview prep|aptitude|reasoning)",
+        RegexOption.IGNORE_CASE
+    )
+
     private val DISTRACTION_KEYWORDS = Regex(
-        "(prank|vlog|daily vlog|mini vlog|gaming|gameplay|bgmi|pubg|free ?fire|valorant|gta|minecraft|fortnite|roast|standup|stand-up|comedy|meme|memes|funny|try not to laugh|reaction|reacts|trailer|teaser|full movie|web ?series|bigg boss|ipl|dream11|cricket highlights|celebrity|gossip|controversy|drama|shorts|#shorts|reels|#reels|carryminati|triggered insaan|fukra insaan|elvish|round2hell|ashish chanchlani|bhuvan bam|bb ki vines|mrbeast|sidemen|ishowspeed|kaicenat|asmr|status video|whatsapp status|love story|breakup|sad song|party song|dj remix|rap battle|unboxing|haul|mukbang|foodie|travel vlog|podcast clips|sigma|edits|phonk)",
+        "(prank|vlog|daily vlog|mini vlog|gaming|gameplay|bgmi|pubg|free ?fire|valorant|gta|minecraft|fortnite|roast|standup|stand-up|comedy|meme|memes|funny|try not to laugh|reaction|reacts|trailer|teaser|full movie|web ?series|bigg boss|ipl|dream11|cricket highlights|celebrity|gossip|controversy|drama|shorts|#shorts|reels|#reels|carryminati|triggered insaan|fukra insaan|elvish|round2hell|ashish chanchlani|bhuvan bam|bb ki vines|mrbeast|sidemen|ishowspeed|kaicenat|asmr|status video|whatsapp status|love story|breakup|sad song|party song|dj remix|rap battle|unboxing|haul|mukbang|foodie|travel vlog|podcast clips|sigma|edits|phonk|anime|episode|highlights|match)",
         RegexOption.IGNORE_CASE
     )
 
@@ -94,7 +102,6 @@ object ContentClassifier {
         for (token in HARD_ADULT_TOKENS) {
             val tCompact = token.replace(" ", "")
             if (tCompact.length <= 3) {
-                // Short tokens like xxx, fap, ass need word boundary to avoid false positives like "class" or "pass"
                 val boundary = Regex("\\b${Regex.escape(token)}\\b")
                 if (boundary.containsMatchIn(norm)) return token
             } else {
@@ -102,16 +109,14 @@ object ContentClassifier {
             }
         }
 
-        // Check suggestive multi-word combinations ("cute girl pussy", "hot bhabhi video", "sexy bikini dance")
-        val words = norm.split(Regex("[^a-z0-9]+")).filter { it.isNotBlank() }.toSet()
+        val words = norm.split(Regex("[^a-z0-9+]+")).filter { it.isNotBlank() }.toSet()
         val hasAdj = words.any { it in SUGGESTIVE_ADJ }
         val hasNoun = words.any { it in SUGGESTIVE_NOUN }
         if (hasAdj && hasNoun) {
-            return "suggestive adult combination"
+            return "suggestive adult query"
         }
 
-        // Specific phrases like "hot girl", "sexy girl", "nude girl"
-        if (Regex("\\b(hot|sexy|nude|naked|horny|busty)\\s+(girl|girls|bhabhi|aunty|woman|women|teen|model)\\b")
+        if (Regex("\\b(hot|sexy|nude|naked|horny|busty|bold|uncut)\\s+(girl|girls|bhabhi|aunty|woman|women|teen|model|video|videos|scene|scenes)\\b")
                 .containsMatchIn(norm)
         ) {
             return "adult search phrase"
@@ -123,7 +128,8 @@ object ContentClassifier {
     fun classifyStudyScreen(
         screenText: String,
         goal: String,
-        sessionTopic: String
+        sessionTopic: String,
+        strictStudyWatchScreen: Boolean = false
     ): ClassificationResult {
         isAdultQueryOrText(screenText)?.let {
             return ClassificationResult(
@@ -141,6 +147,7 @@ object ContentClassifier {
         val textLower = screenText.lowercase()
         val matchesGoal = goalTokens.isNotEmpty() && goalTokens.any { textLower.contains(it) }
         val matchesStudy = STUDY_KEYWORDS.containsMatchIn(screenText)
+        val matchesEduSignal = GENERAL_EDU_SIGNALS.containsMatchIn(screenText)
         val matchesDistraction = DISTRACTION_KEYWORDS.containsMatchIn(screenText)
 
         if (matchesDistraction && !matchesStudy && !matchesGoal) {
@@ -150,10 +157,19 @@ object ContentClassifier {
             )
         }
 
-        if (matchesStudy || matchesGoal) {
+        if (matchesStudy || matchesGoal || matchesEduSignal) {
             return ClassificationResult(
                 ContentSafetyVerdict.STUDY_RELEVANT,
                 "Matches study topic or goal."
+            )
+        }
+
+        // In Study Mode, if user is actively on a YouTube video watch screen with zero study/goal signals,
+        // treat it as non-study so random irrelevant videos don't leak through.
+        if (strictStudyWatchScreen && screenText.length >= 20) {
+            return ClassificationResult(
+                ContentSafetyVerdict.IRRELEVANT_DISTRACTION,
+                "Study Mode active: video does not match your study topic or goal."
             )
         }
 
@@ -165,7 +181,7 @@ object ContentClassifier {
 
     /**
      * Optional BYOK Gemini check when user configures their own API key in Setup.
-     * Never uses any hardcoded API key inside the app.
+     * Never embeds any hardcoded API key inside the app.
      */
     fun classifyWithOptionalAi(
         apiKey: String,

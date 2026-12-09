@@ -13,6 +13,7 @@ import com.focuskrle.app.BlockActivity
 import com.focuskrle.app.data.AppRule
 import com.focuskrle.app.data.BlockReason
 import com.focuskrle.app.data.FocusPreferences
+import com.focuskrle.app.service.FocusMonitorService
 import com.focuskrle.app.usage.UsageTracker
 import java.util.concurrent.Executors
 
@@ -42,6 +43,7 @@ class BlockerAccessibilityService : AccessibilityService() {
 
     private var lastAiCheckFp: String? = null
     private var lastAiCheckMs: Long = 0L
+    private var lastNotifRefreshMs: Long = 0L
 
     private val shortTickRunnable = object : Runnable {
         override fun run() {
@@ -83,6 +85,11 @@ class BlockerAccessibilityService : AccessibilityService() {
             doomOverlay.hide()
             sittingScrollCount = 0
             sittingWindowStartMs = 0L
+            val now = System.currentTimeMillis()
+            if (now - lastNotifRefreshMs > 20_000L) {
+                lastNotifRefreshMs = now
+                FocusMonitorService.startOrRefresh(this)
+            }
         }
 
         if (BlockActivity.isShowing) return
@@ -92,16 +99,17 @@ class BlockerAccessibilityService : AccessibilityService() {
             return
         }
 
-        // Brief grace window right after tapping "YouTube Home" / "Safe Browser" so the escape finishes cleanly
         if (pkg == escapeGracePkg && System.currentTimeMillis() < escapeGraceUntilMs) {
             return
         }
 
         val root = rootInActiveWindow
+        val allRoots = collectWindowRoots(root)
+        val eventText = event.text?.joinToString(" ")?.trim().orEmpty()
 
-        // 1. 24/7 Universal Adult Shield across ALL browsers
+        // 1. 24/7 Universal Adult Shield across ALL browsers & search engines
         if (ShortVideoDetector.isBrowserPackage(this, pkg)) {
-            val browserInfo = ShortVideoDetector.inspectBrowserScreen(root)
+            val browserInfo = ShortVideoDetector.inspectBrowserRoots(allRoots, eventText)
             if (browserInfo.adultMatchToken != null) {
                 launchBlockScreen(
                     appId = "adult_shield",
@@ -112,24 +120,23 @@ class BlockerAccessibilityService : AccessibilityService() {
                     limitMin = 0,
                     allowPassword = false,
                     isShortVideo = false,
-                    detailText = "Inappropriate / adult content detected across browser."
+                    detailText = "Adult / inappropriate content 24/7 blocked across all browsers."
                 )
                 return
             }
 
-            // Optional AI deep check on browser query/page (if user provided an API key)
             val combinedBrowserText = "${browserInfo.urlOrQuery} ${browserInfo.pageText}".trim()
             if (combinedBrowserText.length >= 6) {
                 runOptionalAiCheckIfNeeded(pkg, "Browser", combinedBrowserText, isBrowser = true)
             }
 
-            // Study Mode check on browser searches/pages
             if (prefs.isStudyModeEffectivelyActive() && combinedBrowserText.length >= 6) {
                 val sessionTopic = prefs.getSession()?.label.orEmpty()
                 val verdict = ContentClassifier.classifyStudyScreen(
                     combinedBrowserText,
                     prefs.getGoal(),
-                    sessionTopic
+                    sessionTopic,
+                    strictStudyWatchScreen = false
                 )
                 if (verdict.verdict == ContentSafetyVerdict.IRRELEVANT_DISTRACTION) {
                     launchBlockScreen(
@@ -159,9 +166,8 @@ class BlockerAccessibilityService : AccessibilityService() {
                     startShortTicker()
                 }
 
-                // Count unique Reels/Shorts swiped when Scroll Counter is ON
                 val now = System.currentTimeMillis()
-                if (fp != lastShortFingerprint && now - lastShortCountMs > 1100L) {
+                if (fp != lastShortFingerprint && now - lastShortCountMs > 1000L) {
                     lastShortFingerprint = fp
                     lastShortCountMs = now
                     if (scrollCfg.scrollCounterOn) {
@@ -175,7 +181,6 @@ class BlockerAccessibilityService : AccessibilityService() {
                     return
                 }
 
-                // If Study Mode is ON, Shorts/Reels are ALWAYS distracting unless clearly study
                 if (prefs.isStudyModeEffectivelyActive()) {
                     launchBlockScreen(
                         appId = detectedShort.defaultAppId,
@@ -197,11 +202,12 @@ class BlockerAccessibilityService : AccessibilityService() {
             stopShortTicker()
         }
 
-        // 3. YouTube Adult + Study Mode inspection (title, channel, description, comments)
+        // 3. YouTube Adult + Study Mode inspection (title, channel, description, comments, query)
         if (ShortVideoDetector.isYouTubePackage(pkg)) {
             val ytInfo = ShortVideoDetector.inspectYouTubeScreen(root)
-            if (ytInfo.visibleText.isNotBlank()) {
-                val adultToken = ContentClassifier.isAdultQueryOrText(ytInfo.visibleText)
+            val ytCombined = "$eventText ${ytInfo.visibleText}".trim()
+            if (ytCombined.isNotBlank()) {
+                val adultToken = ContentClassifier.isAdultQueryOrText(ytCombined)
                 if (adultToken != null) {
                     launchBlockScreen(
                         appId = "adult_shield",
@@ -217,12 +223,15 @@ class BlockerAccessibilityService : AccessibilityService() {
                     return
                 }
 
-                if (prefs.isStudyModeEffectivelyActive() && ytInfo.isVideoOrSearchScreen) {
+                if (prefs.isStudyModeEffectivelyActive() &&
+                    (ytInfo.isVideoWatchScreen || ytInfo.isSearchScreen)
+                ) {
                     val sessionTopic = prefs.getSession()?.label.orEmpty()
                     val verdict = ContentClassifier.classifyStudyScreen(
-                        ytInfo.visibleText,
+                        ytCombined,
                         prefs.getGoal(),
-                        sessionTopic
+                        sessionTopic,
+                        strictStudyWatchScreen = ytInfo.isVideoWatchScreen
                     )
                     if (verdict.verdict == ContentSafetyVerdict.IRRELEVANT_DISTRACTION) {
                         launchBlockScreen(
@@ -238,18 +247,18 @@ class BlockerAccessibilityService : AccessibilityService() {
                         )
                         return
                     }
-                    runOptionalAiCheckIfNeeded(pkg, "YouTube", ytInfo.visibleText, isBrowser = false)
+                    runOptionalAiCheckIfNeeded(pkg, "YouTube", ytCombined, isBrowser = false)
                 }
             }
         }
 
-        // 4. General Doom-Scrolling on social media feeds when TYPE_VIEW_SCROLLED fires
+        // 4. Social media continuous scrolling guard
         if (event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED &&
             scrollCfg.doomScrollOn &&
             pkg in SOCIAL_FEED_PACKAGES
         ) {
             val now = System.currentTimeMillis()
-            if (now - lastScrollEventMs > 1600L) {
+            if (now - lastScrollEventMs > 1400L) {
                 lastScrollEventMs = now
                 handleDoomScrollTick(pkg, resolveAppLabel(pkg), scrollCfg)
             }
@@ -257,6 +266,19 @@ class BlockerAccessibilityService : AccessibilityService() {
 
         // 5. Regular app rules (Strict Focus OR Daily Limit / Full Block)
         evaluateAppPackage(pkg)
+    }
+
+    private fun collectWindowRoots(activeRoot: AccessibilityNodeInfo?): List<AccessibilityNodeInfo> {
+        val list = ArrayList<AccessibilityNodeInfo>(4)
+        if (activeRoot != null) list.add(activeRoot)
+        try {
+            for (win in windows) {
+                val r = win.root ?: continue
+                if (r != activeRoot) list.add(r)
+            }
+        } catch (_: Exception) {
+        }
+        return list
     }
 
     private fun handleDoomScrollTick(
@@ -287,7 +309,7 @@ class BlockerAccessibilityService : AccessibilityService() {
                 isShortVideo = pkg in ShortVideoRules.SUPPORTED_PACKAGES,
                 detailText = "Lagatar $count scrolls pakde gaye. Doom-scrolling guard active."
             )
-        } else if (sittingScrollCount >= 4 && now - lastDoomBannerMs > 12_000L) {
+        } else if (sittingScrollCount >= 3 && now - lastDoomBannerMs > 14_000L) {
             lastDoomBannerMs = now
             doomOverlay.show(sittingScrollCount, label)
         }
@@ -330,21 +352,19 @@ class BlockerAccessibilityService : AccessibilityService() {
                     )
                 }
 
-                ContentSafetyVerdict.IRRELEVANT_DISTRACTION -> if (studyActive || !isBrowser) {
-                    if (studyActive) {
-                        handler.post {
-                            launchBlockScreen(
-                                appId = "study_shield",
-                                appName = "$kind Study Mode",
-                                packageName = pkg,
-                                reason = BlockReason.STUDY_IRRELEVANT,
-                                usedMin = 0,
-                                limitMin = 0,
-                                allowPassword = false,
-                                isShortVideo = false,
-                                detailText = result.reason
-                            )
-                        }
+                ContentSafetyVerdict.IRRELEVANT_DISTRACTION -> if (studyActive && (!isBrowser || studyActive)) {
+                    handler.post {
+                        launchBlockScreen(
+                            appId = "study_shield",
+                            appName = "$kind Study Mode",
+                            packageName = pkg,
+                            reason = BlockReason.STUDY_IRRELEVANT,
+                            usedMin = 0,
+                            limitMin = 0,
+                            allowPassword = false,
+                            isShortVideo = false,
+                            detailText = result.reason
+                        )
                     }
                 }
 
@@ -373,15 +393,25 @@ class BlockerAccessibilityService : AccessibilityService() {
         doomOverlay.hide()
 
         if (mode == "browser_safe") {
-            val safeIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com")).apply {
-                setPackage(targetPkg)
+            val launch = packageManager.getLaunchIntentForPackage(targetPkg)?.apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             }
-            try {
-                startActivity(safeIntent)
-            } catch (_: Exception) {
-                performGlobalAction(GLOBAL_ACTION_BACK)
+            if (launch != null) {
+                startActivity(launch)
             }
+            handler.postDelayed({
+                performGlobalAction(GLOBAL_ACTION_BACK)
+                handler.postDelayed({
+                    try {
+                        val safeIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com")).apply {
+                            setPackage(targetPkg)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        startActivity(safeIntent)
+                    } catch (_: Exception) {
+                    }
+                }, 220L)
+            }, 220L)
             return
         }
 
@@ -393,24 +423,29 @@ class BlockerAccessibilityService : AccessibilityService() {
                 startActivity(launch)
             }
             handler.postDelayed({
-                if (!clickNodeByTextOrDesc(rootInActiveWindow, "Home")) {
-                    performGlobalAction(GLOBAL_ACTION_BACK)
-                }
-            }, 420L)
+                performGlobalAction(GLOBAL_ACTION_BACK)
+                handler.postDelayed({
+                    clickHomeTabInYouTube(rootInActiveWindow)
+                }, 280L)
+            }, 260L)
         }
     }
 
-    private fun clickNodeByTextOrDesc(root: AccessibilityNodeInfo?, targetLabel: String): Boolean {
+    private fun clickHomeTabInYouTube(root: AccessibilityNodeInfo?): Boolean {
         if (root == null) return false
         val queue = ArrayDeque<AccessibilityNodeInfo>()
         queue.add(root)
         var scanned = 0
-        while (queue.isNotEmpty() && scanned < 150) {
+        while (queue.isNotEmpty() && scanned < 160) {
             val node = queue.removeFirst()
             scanned++
             val t = node.text?.toString()?.trim().orEmpty()
             val d = node.contentDescription?.toString()?.trim().orEmpty()
-            if (t.equals(targetLabel, ignoreCase = true) || d.equals(targetLabel, ignoreCase = true)) {
+            val vid = node.viewIdResourceName?.lowercase().orEmpty()
+            if (t.equals("Home", ignoreCase = true) ||
+                d.equals("Home", ignoreCase = true) ||
+                vid.contains("pivot_bar_home")
+            ) {
                 var clickable: AccessibilityNodeInfo? = node
                 while (clickable != null && !clickable.isClickable) {
                     clickable = clickable.parent
@@ -572,7 +607,7 @@ class BlockerAccessibilityService : AccessibilityService() {
     ) {
         val now = System.currentTimeMillis()
         val key = "$appId:${reason.name}:$packageName"
-        if (key == lastBlockedKey && now - lastBlockLaunchMs < 900L) return
+        if (key == lastBlockedKey && now - lastBlockLaunchMs < 800L) return
         lastBlockedKey = key
         lastBlockLaunchMs = now
 

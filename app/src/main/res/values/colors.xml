@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0B0D14</color>
-    <color name="bg2">#111420</color>
-    <color name="surface">#161A28</color>
-    <color name="surface2">#1E2336</color>
-    <color name="ink">#EEF0F8</color>
-    <color name="ink2">#9199B6</color>
-    <color name="line">#262C42</color>
-    <color name="accent">#FF5A36</color>
-    <color name="accent_deep">#C23A1B</color>
+    <color name="bg">#07090E</color>
+    <color name="bg2">#0D1019</color>
+    <color name="surface">#10131D</color>
+    <color name="surface2">#171C2B</color>
+    <color name="ink">#F1F4FA</color>
+    <color name="ink2">#8E97B3</color>
+    <color name="line">#20263A</color>
+    <color name="accent">#FF5C35</color>
+    <color name="accent_deep">#C93B19</color>
     <color name="accent_ink">#FFFFFF</color>
-    <color name="ok">#34D399</color>
-    <color name="ok_bg">#2234D399</color>
+    <color name="ok">#10B981</color>
+    <color name="ok_bg">#2210B981</color>
     <color name="bad">#F43F5E</color>
     <color name="bad_bg">#22F43F5E</color>
     <color name="warn">#F59E0B</color>

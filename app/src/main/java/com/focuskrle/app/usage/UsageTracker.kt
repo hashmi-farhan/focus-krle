@@ -35,10 +35,9 @@ class UsageTracker(
     private var launchablePkgsCache: Set<String>? = null
 
     /**
-     * Exact foreground seconds per package for [daysAgo] (0 = today).
-     * Uses UsageEvents with a 4-hour lookback before midnight so sessions that
-     * started before 00:00 are clamped accurately to the day window, and tracks
-     * active activities by package to prevent multi-activity double counting.
+     * Computes exact foreground seconds per package for [daysAgo] (0 = today).
+     * Handles midnight-spanning sessions, multi-activity transitions, AND screen-off /
+     * keyguard events so locked-screen time is never falsely counted as app usage.
      */
     fun getPackageSecondsForDay(daysAgo: Int): Map<String, Long> {
         if (!PermissionHelper.hasUsageAccess(context) || usageStatsManager == null) {
@@ -53,7 +52,7 @@ class UsageTracker(
         val (startMs, endMs) = DateUtil.dayBoundsMillis(daysAgo)
         if (endMs <= startMs) return emptyMap()
 
-        val lookbackStart = startMs - 4 * 3_600_000L
+        val lookbackStart = startMs - 6 * 3_600_000L
         val events = usageStatsManager.queryEvents(lookbackStart, endMs)
         val result = if (events != null) {
             computeSecondsFromEvents(events, startMs, endMs)
@@ -61,7 +60,6 @@ class UsageTracker(
             emptyMap()
         }
 
-        // Android usually prunes UsageEvents after ~7-10 days; fall back to INTERVAL_DAILY if empty for older days
         val finalMap = if (result.isEmpty() && daysAgo >= 2) {
             queryFallbackDailyStats(startMs, endMs)
         } else {
@@ -83,22 +81,70 @@ class UsageTracker(
         val activeSinceByPkg = HashMap<String, Long>()
         val activeComponentByPkg = HashMap<String, String>()
         val totalMsByPkg = HashMap<String, Long>()
+        var screenOn = true
+        var lastForegroundPkg: String? = null
+
+        fun closeAllActive(atTs: Long) {
+            val clampedEnd = minOf(atTs, windowEnd)
+            for ((p, started) in activeSinceByPkg) {
+                if (clampedEnd > started) {
+                    totalMsByPkg[p] = (totalMsByPkg[p] ?: 0L) + (clampedEnd - started)
+                }
+            }
+            activeSinceByPkg.clear()
+            activeComponentByPkg.clear()
+        }
 
         while (events.hasNextEvent()) {
             events.getNextEvent(ev)
-            val pkg = ev.packageName ?: continue
             val ts = ev.timeStamp
             if (ts > windowEnd) continue
 
+            when (ev.eventType) {
+                // Screen off / locked / shutdown -> close all active app timers immediately
+                16 /* SCREEN_NON_INTERACTIVE */,
+                17 /* KEYGUARD_SHOWN */,
+                26 /* DEVICE_SHUTDOWN */ -> {
+                    screenOn = false
+                    closeAllActive(ts)
+                    continue
+                }
+
+                // Screen turned back on / unlocked -> resume last foreground app if any
+                15 /* SCREEN_INTERACTIVE */,
+                18 /* KEYGUARD_HIDDEN */ -> {
+                    screenOn = true
+                    val resumePkg = lastForegroundPkg
+                    if (resumePkg != null && resumePkg !in activeSinceByPkg) {
+                        activeSinceByPkg[resumePkg] = maxOf(ts, windowStart)
+                    }
+                    continue
+                }
+            }
+
+            val pkg = ev.packageName ?: continue
             val comp = ev.className.orEmpty()
+
             when (ev.eventType) {
                 UsageEvents.Event.ACTIVITY_RESUMED,
                 UsageEvents.Event.MOVE_TO_FOREGROUND -> {
-                    val prevStart = activeSinceByPkg[pkg]
-                    if (prevStart == null) {
-                        activeSinceByPkg[pkg] = maxOf(ts, windowStart)
+                    lastForegroundPkg = pkg
+                    if (screenOn) {
+                        // Close any other package that might still be open due to missed pause
+                        val otherPkgs = activeSinceByPkg.keys.filter { it != pkg }
+                        for (other in otherPkgs) {
+                            val started = activeSinceByPkg.remove(other) ?: continue
+                            activeComponentByPkg.remove(other)
+                            val clampedEnd = minOf(ts, windowEnd)
+                            if (clampedEnd > started) {
+                                totalMsByPkg[other] = (totalMsByPkg[other] ?: 0L) + (clampedEnd - started)
+                            }
+                        }
+                        if (pkg !in activeSinceByPkg) {
+                            activeSinceByPkg[pkg] = maxOf(ts, windowStart)
+                        }
+                        activeComponentByPkg[pkg] = comp
                     }
-                    activeComponentByPkg[pkg] = comp
                 }
 
                 UsageEvents.Event.ACTIVITY_PAUSED,
@@ -106,10 +152,10 @@ class UsageTracker(
                 UsageEvents.Event.ACTIVITY_STOPPED -> {
                     val started = activeSinceByPkg[pkg] ?: continue
                     val activeComp = activeComponentByPkg[pkg]
-                    // Only close session if same component pauses or component info is absent
                     if (activeComp.isNullOrEmpty() || comp.isEmpty() || activeComp == comp) {
                         activeSinceByPkg.remove(pkg)
                         activeComponentByPkg.remove(pkg)
+                        if (lastForegroundPkg == pkg) lastForegroundPkg = null
                         val clampedEnd = minOf(ts, windowEnd)
                         if (clampedEnd > started) {
                             totalMsByPkg[pkg] = (totalMsByPkg[pkg] ?: 0L) + (clampedEnd - started)
@@ -119,10 +165,8 @@ class UsageTracker(
             }
         }
 
-        for ((pkg, started) in activeSinceByPkg) {
-            if (windowEnd > started) {
-                totalMsByPkg[pkg] = (totalMsByPkg[pkg] ?: 0L) + (windowEnd - started)
-            }
+        if (screenOn) {
+            closeAllActive(windowEnd)
         }
 
         val out = HashMap<String, Long>(totalMsByPkg.size)
@@ -142,15 +186,6 @@ class UsageTracker(
             if (sec > 0L) {
                 out[item.packageName] = (out[item.packageName] ?: 0L) + sec
             }
-        }
-        return out
-    }
-
-    fun getTodayPackageMinutes(): Map<String, Int> {
-        val secs = getPackageSecondsForDay(0)
-        val out = HashMap<String, Int>(secs.size)
-        for ((pkg, s) in secs) {
-            out[pkg] = (s / 60L).toInt()
         }
         return out
     }
@@ -184,16 +219,19 @@ class UsageTracker(
         val rules = prefs.getAppRules()
 
         val aggPkgSeconds = HashMap<String, Long>()
+        val chartDays = maxOf(daysCount, 7)
         val dailyArray = JSONArray()
 
-        for (d in (daysCount - 1) downTo 0) {
+        for (d in (chartDays - 1) downTo 0) {
             val dayMap = getPackageSecondsForDay(d)
             var daySec = 0L
             for ((pkg, sec) in dayMap) {
                 if (pkg == ownPkg) continue
                 if (pkg !in launchable && !isKnownUserPackage(pkg)) continue
                 daySec += sec
-                aggPkgSeconds[pkg] = (aggPkgSeconds[pkg] ?: 0L) + sec
+                if (d < daysCount) {
+                    aggPkgSeconds[pkg] = (aggPkgSeconds[pkg] ?: 0L) + sec
+                }
             }
             dailyArray.put(
                 JSONObject().apply {
@@ -213,7 +251,7 @@ class UsageTracker(
         val totalSeconds = aggPkgSeconds.values.sum()
         val sortedPkgs = aggPkgSeconds.entries
             .sortedByDescending { it.value }
-            .take(15)
+            .take(20)
 
         val appsArray = JSONArray()
         for ((pkg, sec) in sortedPkgs) {
