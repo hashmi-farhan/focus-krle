@@ -34,7 +34,14 @@ class FocusJsBridge(
     fun getTodayUsageJson(): String = usageTracker.getTodayUsageJson()
 
     @JavascriptInterface
+    fun getUsageReportJson(period: String): String = usageTracker.getUsageReportJson(period)
+
+    @JavascriptInterface
     fun getInstalledAppsJson(): String = InstalledAppsProvider.getLaunchableAppsJson(activity)
+
+    @JavascriptInterface
+    fun getAppIcon(packageName: String): String =
+        InstalledAppsProvider.getAppIconBase64(activity, packageName)
 
     @JavascriptInterface
     fun getPermissionsJson(): String = PermissionHelper.toJsonString(activity)

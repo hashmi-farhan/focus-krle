@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0A0C16</color>
-    <color name="bg2">#0F1224</color>
-    <color name="surface">#151932</color>
-    <color name="surface2">#1D2342</color>
-    <color name="ink">#ECEFFA</color>
-    <color name="ink2">#9AA3C7</color>
-    <color name="line">#2A3158</color>
-    <color name="accent">#FF6A3D</color>
-    <color name="accent_deep">#B8401F</color>
-    <color name="accent_ink">#1A0A04</color>
-    <color name="ok">#46D39A</color>
-    <color name="ok_bg">#2446D39A</color>
-    <color name="bad">#FF5C74</color>
-    <color name="bad_bg">#24FF5C74</color>
-    <color name="warn">#FFB84D</color>
+    <color name="bg">#0B0D14</color>
+    <color name="bg2">#111420</color>
+    <color name="surface">#161A28</color>
+    <color name="surface2">#1E2336</color>
+    <color name="ink">#EEF0F8</color>
+    <color name="ink2">#9199B6</color>
+    <color name="line">#262C42</color>
+    <color name="accent">#FF5A36</color>
+    <color name="accent_deep">#C23A1B</color>
+    <color name="accent_ink">#FFFFFF</color>
+    <color name="ok">#34D399</color>
+    <color name="ok_bg">#2234D399</color>
+    <color name="bad">#F43F5E</color>
+    <color name="bad_bg">#22F43F5E</color>
+    <color name="warn">#F59E0B</color>
 </resources>

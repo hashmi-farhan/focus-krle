@@ -1,225 +1,224 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>focuskrle</title></head><body>
-
-<meta name="claude:viewport-fit-sides" content="cover">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>focuskrle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: sidebar (brand, stats, nav) + one content column on desktop; bottom tab bar on phones.
-   Look: midnight ink surfaces, one signal-orange accent, tactile pressable buttons, a tick-mark timer dial. */
 :root{
-  --bg:#0A0C16;--bg2:#0F1224;--surface:#151932;--surface2:#1D2342;--ink:#ECEFFA;--ink2:#9AA3C7;--line:#2A3158;
-  --accent:#FF6A3D;--accent-deep:#B8401F;--accent-ink:#1A0A04;--ice:#7FE0F0;--glow:rgba(255,106,61,.12);
-  --ok:#46D39A;--ok-bg:rgba(70,211,154,.14);--bad:#FF5C74;--bad-bg:rgba(255,92,116,.14);--warn:#FFB84D;--warn-bg:rgba(255,184,77,.14);
-  --track:#232A52;--tick:#3A4377;--shadow:rgba(0,0,0,.45);
-  --f-d:'Unbounded','Manrope',system-ui,sans-serif;--f-b:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--f-m:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --bg:#0B0D14;--bg2:#111420;--surface:#161A28;--surface2:#1E2336;--ink:#EEF0F8;--ink2:#9199B6;--line:#262C42;
+  --accent:#FF5A36;--accent-deep:#C23A1B;--accent-ink:#FFFFFF;--ice:#38BDF8;--glow:rgba(255,90,54,.12);
+  --ok:#34D399;--ok-bg:rgba(52,211,153,.14);--bad:#F43F5E;--bad-bg:rgba(244,63,94,.14);--warn:#F59E0B;--warn-bg:rgba(245,158,11,.14);
+  --track:#22283E;--shadow:rgba(0,0,0,.4);
+  --f-d:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif;
+  --f-b:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-m:'JetBrains Mono',ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#E8EBF4;--bg2:#F1F3FA;--surface:#FFFFFF;--surface2:#E2E6F2;--ink:#12163A;--ink2:#566090;--line:#C9CFE5;
-  --accent:#E8491B;--accent-deep:#A93510;--accent-ink:#FFFFFF;--ice:#0B7C93;--glow:rgba(232,73,27,.10);
-  --ok:#0C7F57;--ok-bg:#D8F2E7;--bad:#C7243D;--bad-bg:#FADDE2;--warn:#8F5600;--warn-bg:#FFEBC4;
-  --track:#D5DBEE;--tick:#AEB7D6;--shadow:rgba(30,40,90,.18);color-scheme:light}}
-:root[data-theme="light"]{
-  --bg:#E8EBF4;--bg2:#F1F3FA;--surface:#FFFFFF;--surface2:#E2E6F2;--ink:#12163A;--ink2:#566090;--line:#C9CFE5;
-  --accent:#E8491B;--accent-deep:#A93510;--accent-ink:#FFFFFF;--ice:#0B7C93;--glow:rgba(232,73,27,.10);
-  --ok:#0C7F57;--ok-bg:#D8F2E7;--bad:#C7243D;--bad-bg:#FADDE2;--warn:#8F5600;--warn-bg:#FFEBC4;
-  --track:#D5DBEE;--tick:#AEB7D6;--shadow:rgba(30,40,90,.18);color-scheme:light}
+  --bg:#F4F6FB;--bg2:#EAEEF7;--surface:#FFFFFF;--surface2:#E6EAF4;--ink:#111827;--ink2:#5B647D;--line:#D4DBE9;
+  --accent:#E8491B;--accent-deep:#B33410;--accent-ink:#FFFFFF;--ice:#0284C7;--glow:rgba(232,73,27,.08);
+  --ok:#059669;--ok-bg:#D1FAE5;--bad:#E11D48;--bad-bg:#FFE4E6;--warn:#D97706;--warn-bg:#FEF3C7;
+  --track:#DCE2F0;--shadow:rgba(15,23,42,.12);color-scheme:light;
+}}
 *{box-sizing:border-box}
-body{background:var(--bg);background-image:radial-gradient(900px 500px at 0% -10%,var(--glow),transparent 60%);background-attachment:fixed;color:var(--ink);font:500 15px/1.55 var(--f-b);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(800px 420px at 0% -10%,var(--glow),transparent 60%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font:500 14.5px/1.55 var(--f-b);
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+}
 h1,h2,h3,p{margin:0}
-h2{font:700 20px/1.2 var(--f-d);letter-spacing:-.02em}
+h2{font:700 19px/1.25 var(--f-d);letter-spacing:-.02em}
 h3{font:700 15px/1.3 var(--f-d);letter-spacing:-.01em}
-.muted{color:var(--ink2)}.tiny{font-size:12.5px}.mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
-.hl{background:linear-gradient(transparent 62%,var(--glow) 62%);box-shadow:inset 0 -3px 0 var(--accent);padding:0 2px}
-/* shell */
-.shell{max-width:1120px;margin:0 auto;padding-block:14px 120px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "main" "nav";gap:14px}
-.head{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.muted{color:var(--ink2)}.tiny{font-size:12px}.mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+
+/* Shell */
+.shell{max-width:980px;margin:0 auto;padding-block:14px 104px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "main" "nav";gap:16px}
+.head{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brandrow{display:flex;align-items:center;gap:10px}
-.brandrow svg{width:34px;height:34px;flex:none}
-.brand{font:800 22px/1 var(--f-d);letter-spacing:-.04em}
+.brandrow svg{width:30px;height:30px;flex:none}
+.brand{font:700 20px/1 var(--f-d);letter-spacing:-.03em}
 .brand b{color:var(--accent)}
 .hchips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;gap:6px;align-items:baseline;font-size:12.5px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
-.chip strong{color:var(--ink);font-family:var(--f-m);font-size:13px}
-.chip.ai strong{font-family:var(--f-b)}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.chip strong{color:var(--ink);font-family:var(--f-m);font-size:12.5px}
+.chip.on{border-color:var(--ok);color:var(--ok)}
 .chip.on strong{color:var(--ok)}
 main{grid-area:main;min-width:0}
-.nav{grid-area:nav;display:flex;gap:2px}
-.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font:700 10.5px var(--f-b);color:var(--ink2);text-decoration:none;border-radius:12px;min-width:0}
+
+.nav{grid-area:nav;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;font:600 11px var(--f-b);color:var(--ink2);text-decoration:none;border-radius:12px;transition:background .15s,color .15s}
 .nav a[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
-.nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:859px){
   .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg2);border-top:1px solid var(--line);
     padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 }
 @media (min-width:860px){
-  .shell{grid-template-columns:230px minmax(0,1fr);grid-template-areas:"head main" "nav main";grid-template-rows:auto 1fr;gap:22px 32px;padding-bottom:60px;align-items:start}
-  .head{flex-direction:column;align-items:flex-start;gap:16px;padding-top:6px}
-  .nav{flex-direction:column;gap:4px;position:sticky;top:14px}
-  .nav a{flex-direction:row;font-size:14px;gap:12px;padding:11px 14px;justify-content:flex-start}
+  .shell{grid-template-columns:220px minmax(0,1fr);grid-template-areas:"head main" "nav main";grid-template-rows:auto 1fr;gap:22px 28px;padding-bottom:48px;align-items:start}
+  .head{flex-direction:column;align-items:flex-start;gap:14px;padding-top:4px}
+  .nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:16px}
+  .nav a{flex-direction:row;justify-content:flex-start;font-size:13.5px;gap:10px;padding:11px 14px}
 }
-/* surfaces */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
-.stack{display:flex;flex-direction:column;gap:16px}
+
+/* Surfaces & Grids */
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
-.split{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:980px){.split{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.split aside{position:sticky;top:14px}}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.note{font-size:13.5px;color:var(--ink2);background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
-.note.warn{background:var(--warn-bg);color:var(--warn);border-style:solid;border-color:transparent}
-.note.bad{background:var(--bad-bg);color:var(--bad);border-style:solid;border-color:transparent}
-.note.ok{background:var(--ok-bg);color:var(--ok);border-style:solid;border-color:transparent}
-/* controls */
-.btn{font:800 14px var(--f-b);color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:13px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.note.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.note.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.note.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+
+/* Controls */
+.btn{font:600 13.5px var(--f-b);color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:10px 15px;min-height:42px;cursor:pointer;transition:opacity .12s,transform .08s,border-color .12s}
 .btn:hover{border-color:var(--ink2)}
-.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--line)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-deep);box-shadow:0 4px 0 var(--accent-deep)}
-.btn.primary:active{transform:translateY(4px);box-shadow:0 0 0 var(--accent-deep)}
-.btn.ghost{background:transparent;box-shadow:none;color:var(--ink2)}
-.btn.ghost:active{transform:none}
-.btn.danger{color:var(--bad);border-color:var(--bad);background:transparent;box-shadow:none}
-.btn.sm{padding:5px 11px;min-height:34px;font-size:12.5px;box-shadow:0 2px 0 var(--line)}
-.btn.big{width:100%;font-size:16px;padding:14px;min-height:54px}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-deep)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink2)}
+.btn.danger{color:var(--bad);border-color:var(--bad);background:transparent}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:12.5px;border-radius:9px}
+.btn.big{width:100%;font-size:15px;font-weight:700;min-height:48px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+
 .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
-.fld>span:first-child{font:800 10.5px var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.inp{display:flex;align-items:center;gap:8px}.inp em{font-style:normal;color:var(--ink2);font-size:13px}
-input[type=text],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{
-  font:600 16px var(--f-b);background:var(--bg2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
-textarea{min-height:90px;resize:vertical;font-weight:500;font-size:15px;line-height:1.4}
+.fld>span:first-child{font:700 11px var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.inp{display:flex;align-items:center;gap:8px}.inp em{font-style:normal;color:var(--ink2);font-size:12.5px}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=password],select{
+  font:500 14.5px var(--f-b);background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-height:42px;width:100%;min-width:0}
 input:disabled,select:disabled{opacity:.45}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.opt{text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
-.opt strong{font:700 14px var(--f-d);letter-spacing:-.01em}.opt span{font-size:12.5px;color:var(--ink2)}
-.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 22px var(--glow)}
-.pill{display:inline-block;font:800 11px var(--f-b);padding:3px 10px;border-radius:99px;white-space:nowrap;letter-spacing:.02em}
+
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .15s,box-shadow .15s}
+.opt strong{font:700 13.5px var(--f-d)}.opt span{font-size:12px;color:var(--ink2)}
+.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),0 0 18px var(--glow)}
+
+.pill{display:inline-flex;align-items:center;font:700 11px var(--f-b);padding:3px 9px;border-radius:99px;white-space:nowrap}
 .pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.plain{background:var(--surface2);color:var(--ink2)}
-.bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar{height:7px;background:var(--track);border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}.bar.hot>i{background:var(--bad)}
-.sw{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;font-weight:700}
-.sw input{width:20px;height:20px;accent-color:var(--accent)}
-.seg{display:inline-flex;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{font:800 13px var(--f-b);background:transparent;color:var(--ink2);border:0;padding:8px 14px;min-height:38px;cursor:pointer;border-radius:9px}
+
+/* Switch */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-size:14px;font-weight:600}
+.sw input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:24px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none;transition:background .18s,border-color .18s}
+.sw input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--ink2);transition:transform .18s,background .18s}
+.sw input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.sw input[type=checkbox]:checked::after{transform:translateX(20px);background:#fff}
+.sw input:disabled{opacity:.45;cursor:not-allowed}
+
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{font:600 12.5px var(--f-b);background:transparent;color:var(--ink2);border:0;padding:7px 14px;min-height:34px;cursor:pointer;border-radius:8px;transition:background .15s,color .15s}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.due{background:var(--accent);color:var(--accent-ink);border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.due .btn{background:transparent;color:var(--accent-ink);border-color:var(--accent-ink);box-shadow:none}
-.due .btn.primary{background:var(--accent-ink);color:var(--accent)}
-.perm-banner{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:16px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.result{margin-bottom:16px}
-/* timer dial */
-.dialwrap{position:relative;width:min(80vw,320px);aspect-ratio:1;max-width:100%;margin:4px auto}
-.dialwrap svg{width:100%;height:100%}
-.dialwrap .tk{stroke:var(--tick);stroke-width:2;stroke-linecap:round}
-.dialwrap .tk.big{stroke-width:3.5;stroke:var(--ink2)}
-.dialwrap .tk.on{stroke:var(--accent)}
-.dialwrap .pr{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
-.dialwrap .tr{fill:none;stroke:var(--track);stroke-width:5}
-.dmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
-.dmid .t{font:700 clamp(38px,12vw,58px)/1 var(--f-m);letter-spacing:-.03em}
-.dmid .ph{font:800 11px var(--f-b);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-.lockrow{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink2);background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
-.lockrow svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink2)}
-.tag.lock{border-color:var(--bad);color:var(--bad)}.tag.go{border-color:var(--ok);color:var(--ok)}
-/* apps */
-.arow{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--bg2);min-width:0}
+
+.due{background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.due .btn{background:transparent;color:var(--accent-ink);border-color:rgba(255,255,255,.45)}
+.due .btn.primary{background:#fff;color:var(--accent-deep);border-color:#fff}
+.perm-banner{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* 3D Flip Clock Timer */
+.flip-stage{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 4px}
+.flip-phase{font:700 11px var(--f-b);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.flip-clock{display:flex;align-items:center;justify-content:center;gap:8px;perspective:900px}
+.flip-group{display:flex;gap:6px}
+.flip-sep{font:700 clamp(26px,7vw,42px)/1 var(--f-m);color:var(--ink2);padding-bottom:4px}
+.flip-card{position:relative;width:clamp(44px,12vw,66px);height:clamp(64px,17vw,92px);border-radius:12px;background:#090B12;border:1px solid var(--line);box-shadow:0 10px 24px var(--shadow);font:700 clamp(32px,9vw,50px)/1 var(--f-m);color:var(--ink);user-select:none;overflow:hidden}
+.flip-card::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:rgba(0,0,0,.65);box-shadow:0 1px 0 rgba(255,255,255,.06);z-index:5}
+.fc-half{position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;background:#161B2B;backface-visibility:hidden}
+.fc-top{top:0;align-items:flex-end;border-radius:11px 11px 0 0;background:#1A2033}
+.fc-top span{transform:translateY(50%)}
+.fc-bot{bottom:0;align-items:flex-start;border-radius:0 0 11px 11px;background:#141826}
+.fc-bot span{transform:translateY(-50%)}
+.fc-flap-top{top:0;align-items:flex-end;border-radius:11px 11px 0 0;background:#1A2033;transform-origin:50% 100%;z-index:3}
+.fc-flap-top span{transform:translateY(50%)}
+.fc-flap-bot{bottom:0;align-items:flex-start;border-radius:0 0 11px 11px;background:#141826;transform-origin:50% 0%;transform:rotateX(90deg);z-index:4}
+.fc-flap-bot span{transform:translateY(-50%)}
+.flip-card.flipping .fc-flap-top{animation:flipTop .26s ease-in forwards}
+.flip-card.flipping .fc-flap-bot{animation:flipBot .26s .24s ease-out forwards}
+@keyframes flipTop{0%{transform:rotateX(0deg)}100%{transform:rotateX(-90deg)}}
+@keyframes flipBot{0%{transform:rotateX(90deg)}100%{transform:rotateX(0deg)}}
+.flip-progress{width:min(100%,320px)}
+
+.lockrow{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.lockrow svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Apps Picker & Rules */
+.picker-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-right:2px}
+.p-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;transition:border-color .15s}
+.p-item.sel{border-color:var(--accent)}
+.app-ico{width:36px;height:36px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font:700 12px var(--f-d);color:var(--ink);flex:none;overflow:hidden}
+.app-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.p-meta{flex:1;min-width:0}.p-meta strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow{border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
 .arow-top{display:flex;gap:10px;align-items:center;min-width:0}
-.ico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font:700 12px var(--f-d);color:var(--ink);background:var(--surface2);border:1px solid var(--line)}
-.ico.t-limited{background:var(--warn-bg);color:var(--warn);border-color:transparent}
-.ico.t-short{background:var(--bad-bg);color:var(--bad);border-color:transparent}
-.arow .nm{flex:1;min-width:0}.arow .nm strong{display:block;overflow-wrap:anywhere}
-.arow-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.arow-ctl .fld{width:120px}.arow-ctl select{width:auto}
-.emg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink2)}
-.frow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}.frow:last-child{border-bottom:0}
-.pwbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}.pwbox input{flex:1;min-width:120px}
-.scan{width:100%;border-collapse:collapse;font-size:13.5px}
-.scan th{font:800 10.5px var(--f-b);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 8px}
-.scan td{padding:8px;border-top:1px dashed var(--line);vertical-align:top}
-.scan select{min-height:38px;padding:6px 8px;font-size:14px}
-.tw{overflow-x:auto}
-/* phone demo */
-.phone{width:min(100%,300px);height:500px;margin:0 auto;border:9px solid var(--surface2);outline:1px solid var(--line);border-radius:36px;background:var(--bg2);overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 20px 50px var(--shadow)}
-.home{padding:14px 10px;overflow:auto;flex:1}
-.homehd{font:700 11px var(--f-b);color:var(--ink2);padding:0 6px 10px;display:flex;justify-content:space-between;gap:8px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px}
-.tile{background:none;border:0;font:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 2px;min-width:0}
-.tile .ico{width:48px;height:48px;font-size:14px}
-.tile .nmx{font-size:11px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
-.tile .st{font:800 9.5px var(--f-b);color:var(--ink2)}.tile .st.lk{color:var(--bad)}
-.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface)}
-.scr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
-.scr-body{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:center;text-align:center;overflow:auto}
-.scr-body .big{font:700 40px/1 var(--f-m)}
-.scr.blocked{background:var(--bad-bg)}
-.scr.blocked h3{font-size:18px;color:var(--bad)}
-.scr.blocked .emg{justify-content:center;color:var(--ink)}
-/* notification mock */
-.notif{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 8px 24px var(--shadow)}
-.notif .nh{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}
-.notif .nh i{width:16px;height:16px;border-radius:5px;background:var(--accent);display:inline-block}
-.notif .nt{font:700 15px var(--f-d);letter-spacing:-.01em}
-.notif .nb{font-size:13px;color:var(--ink2)}
-/* study */
-.verdict{border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--bg2)}
-.verdict.ok{border-color:var(--ok)}.verdict.bad{border-color:var(--bad)}.verdict.warn{border-color:var(--warn)}
-.verdict .vh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.list{display:flex;flex-direction:column}
-.li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}.li:last-child{border-bottom:0}
-.li>div{min-width:0}.li strong{overflow-wrap:anywhere}
-.lay{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.lay>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink2)}
-.lay strong{display:block;color:var(--ink);font-size:13.5px}
-/* stats */
-.chart{display:flex;align-items:stretch;gap:8px;height:190px;margin-top:14px}
+.arow .nm{flex:1;min-width:0}.arow .nm strong{display:block;font-size:14px}
+.arow-ctl{display:grid;grid-template-columns:110px 1fr auto auto;gap:10px;align-items:center}
+@media (max-width:600px){.arow-ctl{grid-template-columns:1fr 1fr}}
+
+/* Stats */
+.chart{display:flex;align-items:stretch;gap:8px;height:176px;margin-top:12px}
 .col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.col .v{font:700 11px var(--f-m)}.col .l{font-size:11px;color:var(--ink2);white-space:nowrap}
-.barzone{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--line)}
-.barzone .b{width:100%;max-width:44px;background:var(--tick);border-radius:7px 7px 0 0}
+.col .v{font:600 11px var(--f-m);color:var(--ink2)}.col .l{font-size:11px;color:var(--ink2);white-space:nowrap}
+.barzone{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.barzone .b{width:100%;max-width:38px;background:var(--track);border-radius:6px 6px 0 0}
 .barzone .b.cur{background:var(--accent)}
-.abar{display:grid;grid-template-columns:minmax(80px,130px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
-.abar .nmx{overflow-wrap:anywhere}.abar .bar{height:12px}
-.abar.t-free .bar>i{background:var(--ice)}.abar.t-limited .bar>i{background:var(--warn)}.abar.t-short .bar>i{background:var(--bad)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-/* overlay + toast */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(5,7,16,.86);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));overflow:auto}
-.ov-card{background:var(--surface);color:var(--ink);max-width:540px;width:100%;border-radius:24px;padding:26px;border:2px solid var(--accent);display:flex;flex-direction:column;gap:14px;box-shadow:0 0 60px var(--glow)}
-.ov-k{font:800 11px var(--f-b);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-.ov-q{font:700 clamp(20px,5vw,27px)/1.25 var(--f-d);letter-spacing:-.02em;text-wrap:balance}
-.ov-b{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.why{background:var(--glow);border-radius:12px;padding:10px 12px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);font:800 13.5px var(--f-b);padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.abar{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;padding:6px 0}
+.abar .nmx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.abar .bar{height:9px}
+.abar.t-free .bar>i{background:var(--ice)}.abar.t-limited .bar>i{background:var(--warn)}.abar.t-short .bar>i{background:var(--bad)}.abar.t-untracked .bar>i{background:var(--ink2)}
+
+/* Lists */
+.list{display:flex;flex-direction:column}
+.li,.frow{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.li:last-child,.frow:last-child{border-bottom:0}
+.li>div,.frow>div{min-width:0}
+
+/* Overlay & Toast */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,7,14,.85);display:grid;place-items:center;padding:20px;overflow:auto}
+.ov-card{background:var(--surface);color:var(--ink);max-width:460px;width:100%;border-radius:20px;padding:24px;border:1px solid var(--accent);display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 50px var(--shadow)}
+.ov-k{font:700 11px var(--f-b);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ov-q{font:700 20px/1.3 var(--f-d)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);font:600 13px var(--f-b);padding:9px 16px;border-radius:10px;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
-@media (min-width:860px){.toast{bottom:28px}}
+@media (min-width:860px){.toast{bottom:24px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="shell">
   <header class="head">
     <div class="brandrow">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="78 16" stroke-linecap="round" transform="rotate(-70 20 20)" style="color:var(--ink)"/><circle cx="20" cy="20" r="5.5" fill="var(--accent)"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="72 16" stroke-linecap="round" transform="rotate(-70 20 20)" style="color:var(--ink)"/><circle cx="20" cy="20" r="5" fill="var(--accent)"/></svg>
       <h1 class="brand">focus<b>krle</b></h1>
     </div>
     <div class="hchips">
-      <span class="chip">Aaj focus <strong id="hd-today">0m</strong></span>
+      <span class="chip">Focus <strong id="hd-today">0m</strong></span>
       <span class="chip">Streak <strong id="hd-streak">0</strong></span>
-      <span class="chip ai" id="hd-ai">Rules <strong>ON</strong></span>
+      <span class="chip" id="hd-study">Study <strong>OFF</strong></span>
     </div>
   </header>
+
   <nav class="nav" aria-label="Sections">
     <a href="#timer" data-r="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>Focus</a>
     <a href="#apps" data-r="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Apps</a>
-    <a href="#study" data-r="study"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 19V5.5M8 8h8"/></svg>Study</a>
     <a href="#stats" data-r="stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Stats</a>
     <a href="#schedule" data-r="schedule"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Plan</a>
-    <a href="#setup" data-r="setup"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Setup</a>
+    <a href="#setup" data-r="setup"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Setup</a>
   </nav>
+
   <main><div id="banner"></div><div id="view"></div></main>
 </div>
 <div id="overlay"></div>
@@ -228,48 +227,28 @@ input:disabled,select:disabled{opacity:.45}
 <script>
 (function(){
 'use strict';
-var LS='focuskrle.v2',CIRC=2*Math.PI*118;
+var LS='focuskrle.v3';
 var HAS_NATIVE=!!(window.AndroidBridge);
-var ROUTES=['timer','apps','study','stats','schedule','setup'];
+var ROUTES=['timer','apps','stats','schedule','setup'];
+var KIND_NAME={pomodoro:'Pomodoro',manual:'Manual',stopwatch:'Stopwatch'};
+var TYPE_NAME={limited:'Limit',short:'Reels / Shorts',free:'Free'};
 var QUOTES=[
- 'Aaj jo 25 minute tu scroll me phenk raha hai, wahi 25 minute tere future ki salary me se kat rahe hain.',
  'Reels kal bhi wahi rahengi. Tera exam kal wahi nahi rahega.',
- 'Thakna allowed hai. Chhodna nahi. Paani pi, do minute ruk, phir wapas baith.',
  'Tera phone tujhe kabhi thank you nahi bolega. Teri mehnat bolegi.',
- 'Give up karna sabse aasaan hai, isi liye sab wahi karte hain. Tu alag nikal.',
- 'Das saal baad tujhe ye yaad nahi hoga ki kitni reels dekhi. Ye zaroor yaad hoga ki tune kya chhoda.',
- 'Aadha chhoda hua session dimag ko sikhata hai ki chhodna normal hai. Ye aadat mat bana.',
- 'Tere ghar walon ne jo paisa lagaya hai, wo scroll karne ke liye nahi lagaya.',
- 'Abhi ka discomfort do ghante ka hai. Backlog ka pachtawa saalon ka hota hai.',
  'Jo tu aaj nahi padhega, kal koi aur padh kar tujhse aage nikal jayega.',
- 'Bore hona sign hai ki dimag ko dopamine ki aadat lagi hai. Baithe reh, wo aadat tutegi.'
+ 'Abhi ka focus thoda mushkil hai, par backlog ka pachtawa usse kai zyada bhari hota hai.'
 ];
-var ADULT=['porn','xxx','nsfw','hentai','xvideos','xnxx','xhamster','redtube','pornhub','onlyfans','erotic','nude','sexcam','camgirl','livejasmin','chaturbate','brazzers','bhabhi','sexvideo','sex video','desi sex','blowjob','milf','escort'];
-var STUDY_RE=/(khan academy|ncert|physics ?wallah|unacademy|byju|vedantu|lecture|tutorial|course|nptel|mit ?open|3blue1brown|crash course|leetcode|geeksforgeeks|w3schools|wikipedia|neso academy|gate smashers|apna college|striver|chai aur code|jee|neet|gate |upsc|syllabus|maths?|physics|chemistry|biology|dsa|algorithm|data structure|python|java\b|c\+\+|programming|coding|engineering|electronics|thermodynamics|calculus|integration|derivative|exam|revision|notes|study|padhai|semester|b\.?tech|cse)/i;
-var DISTRACT_RE=/(prank|vlog|gaming|gameplay|bgmi|free ?fire|minecraft|roast|comedy|meme|funny|reaction|song|music video|movie|trailer|web ?series|netflix|bigg boss|ipl|cricket|celebrity|gossip|shorts|reels|tiktok|carryminati|triggered insaan|mrbeast|asmr|status video|love story)/i;
-var KNOWN={
- 'physics wallah':['free',0,'Padhai ka app'],'unacademy':['free',0,'Padhai ka app'],'khan academy':['free',0,'Padhai ka app'],'google classroom':['free',0,'Class ka kaam'],
- 'notes':['free',0,'Utility'],'kindle':['free',0,'Kitabein'],'calculator':['free',0,'Utility'],'duolingo':['free',0,'Seekhne ka app'],'github':['free',0,'Coding ka kaam'],
- 'camera':['free',0,'Utility'],'phone':['free',0,'Zaroori'],'messages':['free',0,'Zaroori'],'maps':['free',0,'Utility'],'gmail':['free',0,'Mail'],'google drive':['free',0,'Files'],'clock':['free',0,'Utility'],'files':['free',0,'Utility'],'settings':['free',0,'System'],'chrome':['free',0,'Browser (study mode ke saath)'],
- 'phonepe':['free',0,'Paise ka kaam'],'google pay':['free',0,'Paise ka kaam'],'spotify':['free',0,'Padhte waqt music'],
- 'instagram':['limited',30,'Social media, scroll ki aadat'],'snapchat':['limited',20,'Social media'],'facebook':['limited',20,'Social media'],'whatsapp':['limited',40,'Chat, time kha jata hai'],
- 'telegram':['limited',30,'Chat aur channels'],'youtube':['limited',45,'Entertainment ka risk (study mode alag)'],'x':['limited',20,'Social media'],'twitter':['limited',20,'Social media'],'reddit':['limited',20,'Endless scroll'],
- 'pinterest':['limited',20,'Scroll'],'linkedin':['limited',20,'Social feed'],'netflix':['limited',30,'Entertainment'],'prime video':['limited',30,'Entertainment'],'hotstar':['limited',30,'Entertainment'],
- 'bgmi':['limited',20,'Game'],'free fire':['limited',20,'Game'],'candy crush':['limited',15,'Game'],'ludo king':['limited',15,'Game'],'swiggy':['limited',15,'Shopping/food'],'zomato':['limited',15,'Shopping/food'],
- 'amazon':['limited',15,'Shopping'],'flipkart':['limited',15,'Shopping'],'meesho':['limited',15,'Shopping'],
- 'moj':['short',5,'Short video'],'josh':['short',5,'Short video'],'roposo':['short',5,'Short video'],'mx takatak':['short',5,'Short video'],'chingari':['short',5,'Short video'],'tiktok':['short',5,'Short video'],
- 'instagram reels':['short',10,'Short video'],'youtube shorts':['short',10,'Short video'],'snapchat spotlight':['short',5,'Short video'],'facebook reels':['short',10,'Short video']
-};
-var DEFAULT_PKGS={
-  notes:'com.google.android.keep',kindle:'com.amazon.kindle',calc:'com.google.android.calculator',classroom:'com.google.android.apps.classroom',
-  insta:'com.instagram.android',snap:'com.snapchat.android',fb:'com.facebook.katana',wa:'com.whatsapp',yt:'com.google.android.youtube',
-  igr:'com.instagram.android',yts:'com.google.android.youtube',snr:'com.snapchat.android',fbr:'com.facebook.katana'
-};
-var PARTS={instagram:'Instagram Reels',facebook:'Facebook Reels',snapchat:'Snapchat Spotlight',youtube:'YouTube Shorts'};
-var SAMPLE_INSTALLED='Physics Wallah\nUnacademy\nGoogle Classroom\nNotes\nKindle\nCalculator\nDuolingo\nGitHub\nChrome\nCamera\nGoogle Pay\nSpotify\nInstagram\nSnapchat\nFacebook\nWhatsApp\nTelegram\nYouTube\nX\nReddit\nNetflix\nBGMI\nFree Fire\nCandy Crush\nSwiggy\nAmazon\nMoj\nPDF Reader Pro\nSmart Flashlight';
-var KIND_NAME={manual:'Manual timer',stopwatch:'Stopwatch',pomodoro:'Pomodoro'};
-var TYPE_NAME={free:'Free',limited:'Limit wale',short:'Reels / Shorts'};
-var SKIND={yt:'YouTube channel',ytv:'Video / Short',search:'Search',web:'Website'};
+
+var SAMPLE_APPS=[
+  {name:'Instagram',pkg:'com.instagram.android',suggested:true,hasShortSection:true},
+  {name:'YouTube',pkg:'com.google.android.youtube',suggested:true,hasShortSection:true},
+  {name:'WhatsApp',pkg:'com.whatsapp',suggested:true,hasShortSection:false},
+  {name:'Facebook',pkg:'com.facebook.katana',suggested:true,hasShortSection:true},
+  {name:'Snapchat',pkg:'com.snapchat.android',suggested:true,hasShortSection:true},
+  {name:'Telegram',pkg:'org.telegram.messenger',suggested:true,hasShortSection:false},
+  {name:'Google Classroom',pkg:'com.google.android.apps.classroom',suggested:false,hasShortSection:false},
+  {name:'Notes',pkg:'com.google.android.keep',suggested:false,hasShortSection:false}
+];
 
 function $(s){return document.querySelector(s);}
 function p2(n){return String(n).padStart(2,'0');}
@@ -278,92 +257,112 @@ function todayStr(){return ds(new Date());}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function uid(){return 'x'+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36);}
-function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function fmtMin(m){m=Math.round(m);if(m<60)return m+'m';var h=Math.floor(m/60),r=m%60;return r?h+'h '+r+'m':h+'h';}
-function fmtDate(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
+function fmtSec(sec){sec=Math.round(sec||0);if(sec<60)return sec+'s';return fmtMin(Math.floor(sec/60));}
+function fmtDate(s){var a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('en-IN',{day:'numeric',month:'short'});}
 function fmtTime(t){var a=t.split(':').map(Number);return new Date(2000,0,1,a[0],a[1]).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});}
-function relDay(s){var a=s.split('-').map(Number),d=new Date(a[0],a[1]-1,a[2]),t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());var n=Math.round((d-t)/864e5);
-  if(n===0)return 'Aaj';if(n===1)return 'Kal';if(n>1)return n+' din baad';if(n===-1)return 'Kal beeta';return (-n)+' din pehle';}
-function clock(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return h>0?h+':'+p2(m)+':'+p2(s):p2(m)+':'+p2(s);}
 function initials(n){return n.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();}
-var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2800);}
-var ac;function warm(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();}catch(e){}}
-function beep(){try{if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.stop(ac.currentTime+.3);}catch(e){}}
+var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2600);}
 
-/* ---------- state ---------- */
-function mk(id,name,type,limit,pw,pkg){return {id:id,name:name,pkg:pkg||DEFAULT_PKGS[id]||null,type:type,limit:limit,prev:limit||30,pw:pw!==false};}
-function defaults(){return {
-  apps:[mk('notes','Notes','free',0),mk('kindle','Kindle','free',0),mk('calc','Calculator','free',0),mk('classroom','Google Classroom','free',0),
-    mk('insta','Instagram','limited',30),mk('snap','Snapchat','limited',20),mk('fb','Facebook','limited',20),mk('wa','WhatsApp','limited',40),mk('yt','YouTube','limited',45,false),
-    mk('igr','Instagram Reels','short',10),mk('yts','YouTube Shorts','short',10,false),mk('snr','Snapchat Spotlight','short',5),mk('fbr','Facebook Reels','short',10)],
-  usage:{},emerg:{},pwx:{},over:[],sessions:[],pw:null,
-  study:{on:true,items:[],last:null},
-  schedule:[{id:'s1',title:'Physics revision',date:'2026-11-24',time:'18:00',dur:90,kind:'pomodoro',strict:true,ex:true}],
-  goal:'',prefs:{kind:'pomodoro',strict:true,label:'',focusMin:45,breakMin:10,rounds:4,target:30},
-  session:null,sample:!HAS_NATIVE
-};}
+/* ---------- 1-second gentle relaxation chime (never loops) ---------- */
+var ac,lastChimeAt=0;
+function warm(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();}catch(e){}}
+function playRelaxChime(){
+  var nowMs=Date.now();if(nowMs-lastChimeAt<1500)return;lastChimeAt=nowMs;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.resume)ac.resume();
+    var t=ac.currentTime;
+    // Soft C5 - E5 - G5 chime fading completely within 1.0s
+    [523.25,659.25,783.99].forEach(function(freq,idx){
+      var osc=ac.createOscillator(),gain=ac.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,t+idx*0.14);
+      gain.gain.setValueAtTime(0.0001,t+idx*0.14);
+      gain.gain.linearRampToValueAtTime(0.06,t+idx*0.14+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+0.98);
+      osc.connect(gain);gain.connect(ac.destination);
+      osc.start(t+idx*0.14);
+      osc.stop(t+1.0);
+    });
+  }catch(e){}
+}
+
+/* ---------- state (zero pre-blocked apps!) ---------- */
+function defaults(){
+  return {
+    apps:[], // User picks apps via Auto Suggest or Manual Pick
+    usage:{},emerg:{},pwx:{},over:[],sessions:[],pw:null,
+    study:{on:false,autoOnFocus:true},
+    scrollGuard:{scrollCounterOn:true,doomScrollOn:true,doomMode:'banner',doomThreshold:8},
+    schedule:[],
+    goal:'',
+    prefs:{kind:'pomodoro',strict:true,label:'',focusMin:45,breakMin:10,rounds:4,target:30},
+    session:null,
+    aiKey:''
+  };
+}
 function normalizeState(d){
   var df=defaults();
   d=Object.assign(df,d||{});
   d.prefs=Object.assign(df.prefs,d.prefs||{});
   d.study=Object.assign(df.study,d.study||{});
-  if(Array.isArray(d.apps)){
-    d.apps=d.apps.map(function(a){
-      if(!a.pkg&&DEFAULT_PKGS[a.id])a.pkg=DEFAULT_PKGS[a.id];
-      return a;
-    });
-  }
+  d.scrollGuard=Object.assign(df.scrollGuard,d.scrollGuard||{});
+  if(!Array.isArray(d.apps))d.apps=[];
+  if(!Array.isArray(d.sessions))d.sessions=[];
+  if(!Array.isArray(d.schedule))d.schedule=[];
   return d;
 }
 function load(){
   var raw=null;
-  if(HAS_NATIVE){
-    try{raw=window.AndroidBridge.loadState();}catch(e){}
-  }
-  if(!raw){
-    try{raw=localStorage.getItem(LS);}catch(e){}
-  }
-  if(raw){
-    try{return normalizeState(JSON.parse(raw));}catch(e){}
-  }
+  if(HAS_NATIVE){try{raw=window.AndroidBridge.loadState();}catch(e){}}
+  if(!raw){try{raw=localStorage.getItem(LS);}catch(e){}}
+  if(raw){try{return normalizeState(JSON.parse(raw));}catch(e){}}
   var d=defaults();
-  if(HAS_NATIVE){
-    try{window.AndroidBridge.saveState(JSON.stringify(d));}catch(e){}
-  }
+  if(HAS_NATIVE){try{window.AndroidBridge.saveState(JSON.stringify(d));}catch(e){}}
   return d;
 }
 var S=load();
 function save(){
   var raw=JSON.stringify(S);
   try{localStorage.setItem(LS,raw);}catch(e){}
-  if(HAS_NATIVE){
-    try{window.AndroidBridge.saveState(raw);}catch(e){}
-  }
+  if(HAS_NATIVE){try{window.AndroidBridge.saveState(raw);}catch(e){}}
 }
-var installedPkgMap={};
-function loadInstalledAppsText(){
-  if(!HAS_NATIVE)return SAMPLE_INSTALLED;
-  try{
-    var raw=window.AndroidBridge.getInstalledAppsJson();
-    var arr=JSON.parse(raw);
-    if(Array.isArray(arr)&&arr.length){
-      installedPkgMap={};
-      var lines=[];
-      arr.forEach(function(item){
-        if(item&&item.name){
-          if(item.pkg)installedPkgMap[item.name.toLowerCase()]=item.pkg;
-          lines.push(item.name);
-        }
-      });
-      if(lines.length)return lines.join('\n');
-    }
-  }catch(e){}
-  return SAMPLE_INSTALLED;
-}
-var scanText=loadInstalledAppsText(),route='timer',statPeriod='day',lastResult=null,sim={mode:'home',id:null},simTimer=null,scan=null,busy=false;
-var nativeUsageSummary=null,nativePermsCache=null,permBannerDismissed=false;
 
-function syncNativeFromAndroid(){
+var route='timer',statPeriod='day',lastResult=null,appsMode='auto',appSearch='';
+var installedApps=[],autoChecked={},iconCache={},usageReport=null,permsCache=null,permBannerDismissed=false;
+var prevClockDigits=[];
+
+function loadInstalledApps(){
+  if(!HAS_NATIVE){installedApps=SAMPLE_APPS.slice();initAutoChecked();return;}
+  try{
+    var arr=JSON.parse(window.AndroidBridge.getInstalledAppsJson());
+    if(Array.isArray(arr)){installedApps=arr;initAutoChecked();}
+  }catch(e){installedApps=[];}
+}
+function initAutoChecked(){
+  autoChecked={};
+  installedApps.forEach(function(it){
+    var exists=S.apps.some(function(a){return a.pkg===it.pkg;});
+    if(it.suggested&&!exists)autoChecked[it.pkg]=true;
+  });
+}
+function getAppIconUrl(pkg){
+  if(!HAS_NATIVE||!pkg)return '';
+  if(iconCache[pkg]!==undefined)return iconCache[pkg];
+  try{
+    var b64=window.AndroidBridge.getAppIcon(pkg)||'';
+    iconCache[pkg]=b64;
+    return b64;
+  }catch(e){return '';}
+}
+function appIconHTML(name,pkg){
+  var b64=getAppIconUrl(pkg);
+  if(b64)return '<span class="app-ico"><img src="'+b64+'" alt=""></span>';
+  return '<span class="app-ico">'+esc(initials(name))+'</span>';
+}
+
+function syncNativeUsageAndPerms(){
   if(!HAS_NATIVE)return;
   try{
     var nRaw=window.AndroidBridge.loadState();
@@ -377,116 +376,29 @@ function syncNativeFromAndroid(){
     }
   }catch(e){}
   try{
-    var uRaw=window.AndroidBridge.getTodayUsageJson();
-    var u=JSON.parse(uRaw);
-    if(u&&u.date){
-      nativeUsageSummary=u;
-      if(u.hasUsageAccess&&u.byId){
-        S.usage[u.date]=S.usage[u.date]||{};
-        Object.keys(u.byId).forEach(function(id){
-          S.usage[u.date][id]=u.byId[id];
-        });
-        try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
-      }
+    usageReport=JSON.parse(window.AndroidBridge.getUsageReportJson(statPeriod));
+    if(usageReport&&usageReport.date&&usageReport.byId){
+      S.usage[usageReport.date]=usageReport.byId;
     }
   }catch(e){}
   try{
-    nativePermsCache=JSON.parse(window.AndroidBridge.getPermissionsJson());
+    permsCache=JSON.parse(window.AndroidBridge.getPermissionsJson());
   }catch(e){}
 }
 window.onNativeResume=function(){
-  syncNativeFromAndroid();
+  syncNativeUsageAndPerms();
   render();
 };
 
-function sampleUsage(a,date){var h=hash(a.id+date),r=(h%1000)/1000,t=date===todayStr();if(a.type==='free')return Math.round(10+r*70);if(a.limit===0)return 0;return Math.round(a.limit*(t?.2+r*.5:.3+r*.9));}
-function sampleFocus(date){if(date===todayStr())return 0;var h=hash('f'+date);if(h%6===0)return 0;return 30+(h%150);}
 function app(id){for(var i=0;i<S.apps.length;i++)if(S.apps[i].id===id)return S.apps[i];return null;}
-function usedOn(a,date){return ((S.usage[date]||{})[a.id]||0)+(S.sample?sampleUsage(a,date):0);}
 function emergToday(id){return ((S.emerg[todayStr()]||{})[id])||0;}
 function pwxToday(id){return ((S.pwx[todayStr()]||{})[id])||0;}
-function addUsage(id,m){var t=todayStr();S.usage[t]=S.usage[t]||{};S.usage[t][id]=(S.usage[t][id]||0)+m;save();}
-function appStatus(a){
-  if(a.type==='free')return {state:'open',left:Infinity};
-  if(a.limit===0)return {state:'full'};
-  if(S.session&&S.session.phase==='focus')return {state:'focus'};
-  var eff=a.limit+emergToday(a.id)+pwxToday(a.id),used=usedOn(a,todayStr());
-  return used>=eff?{state:'limit'}:{state:'open',left:eff-used};
-}
-function focusMinOn(d){var m=0;S.sessions.forEach(function(x){if(x.date===d)m+=x.min;});if(S.sample)m+=sampleFocus(d);return m;}
+function usedToday(a){return ((S.usage[todayStr()]||{})[a.id])||0;}
+function isStudyActiveNow(){return !!(S.study.on||(S.study.autoOnFocus&&S.session&&S.session.phase==='focus'));}
+
+function focusMinOn(d){var m=0;S.sessions.forEach(function(x){if(x.date===d)m+=x.min;});return m;}
 function liveFocusMs(){var s=S.session;if(!s)return 0;var now=Date.now(),ms=s.focusMs;if(s.phase==='focus')ms+=s.kind==='stopwatch'?now-s.phaseStart:Math.max(0,Math.min(now,s.phaseEnd)-s.phaseStart);return ms;}
 function streak(){var d=new Date(),n=0;if(focusMinOn(ds(d))===0)d=addDays(d,-1);while(focusMinOn(ds(d))>0&&n<400){n++;d=addDays(d,-1);}return n;}
-function eachDay(from,to,fn){var stop=ds(new Date()),end=ds(to)<stop?ds(to):stop,d=new Date(from.getFullYear(),from.getMonth(),from.getDate());while(ds(d)<=end){fn(ds(d));d=addDays(d,1);}}
-function rangeDays(p){var n=p==='day'?1:p==='week'?7:30,o=[];for(var i=n-1;i>=0;i--)o.push(ds(addDays(new Date(),-i)));return o;}
-function buckets(p){var now=new Date(),o=[],i;
-  if(p==='day'){for(i=6;i>=0;i--){var d=addDays(now,-i);o.push({label:i===0?'Aaj':d.toLocaleDateString('en-IN',{weekday:'short'}),from:d,to:d});}}
-  else if(p==='week'){var mon=addDays(now,-((now.getDay()+6)%7));for(i=5;i>=0;i--){var f=addDays(mon,-7*i);o.push({label:i===0?'Is hafte':f.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),from:f,to:addDays(f,6)});}}
-  else{for(i=5;i>=0;i--){var f2=new Date(now.getFullYear(),now.getMonth()-i,1),t2=new Date(now.getFullYear(),now.getMonth()-i+1,0);o.push({label:f2.toLocaleDateString('en-IN',{month:'short'}),from:f2,to:t2});}}
-  return o;}
-function totalToday(){
-  if(HAS_NATIVE&&nativeUsageSummary&&nativeUsageSummary.hasUsageAccess&&!S.sample)return nativeUsageSummary.totalMinutes||0;
-  var m=0,t=todayStr();S.apps.forEach(function(a){m+=usedOn(a,t);});return m;
-}
-function topToday(){
-  if(HAS_NATIVE&&nativeUsageSummary&&nativeUsageSummary.hasUsageAccess&&!S.sample&&nativeUsageSummary.topAppMinutes>0){
-    return {n:nativeUsageSummary.topAppName,u:nativeUsageSummary.topAppMinutes};
-  }
-  var b=null,t=todayStr();S.apps.forEach(function(a){var u=usedOn(a,t);if(!b||u>b.u)b={n:a.name,u:u};});return b;
-}
-
-/* ---------- AI (Claude via page capability when present, else local rules) ---------- */
-var AI=null,aiState='check';
-function initAI(){
-  try{if(window.claude&&window.claude.use){window.claude.use('sample').then(function(s){AI=s||null;aiState=s?'ready':'off';paintAI();}).catch(function(){aiState='off';paintAI();});return;}}catch(e){}
-  aiState='off';paintAI();
-}
-function paintAI(){var el=$('#hd-ai');if(!el)return;el.className='chip ai'+(AI?' on':' on');el.innerHTML=AI?'AI <strong>ON</strong>':'Rules <strong>ON</strong>';}
-function aiDown(e){if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='not_declared'||e.code==='capability_disabled')){AI=null;aiState='off';paintAI();}}
-function isAdultText(t){var c=t.toLowerCase().replace(/[^a-z0-9]/g,'');return ADULT.some(function(w){return c.indexOf(w.replace(/ /g,''))>=0;});}
-function localJudge(t){
-  if(isAdultText(t))return {v:'adult',reason:'Adult/explicit naam pakda gaya. Ye hamesha block rehta hai.',via:'rules'};
-  var d=DISTRACT_RE.test(t),s=STUDY_RE.test(t);
-  if(d&&!s)return {v:'distraction',reason:'Entertainment jaisa lag raha hai.',via:'rules'};
-  if(s&&!d)return {v:'study',reason:'Padhai wale shabd mile.',via:'rules'};
-  return {v:'unsure',reason:'Sirf naam se pakka nahi pata chala.',via:'rules'};
-}
-async function judge(kind,text,why){
-  var l=localJudge(text);
-  if(l.v==='adult'||!AI)return l;
-  var prompt='You are the strict-but-fair study gatekeeper inside a focus app for a student preparing for exams (B.Tech / school / competitive exams).\n'+
-   'Decide if this is for STUDYING.\nKind: '+SKIND[kind]+'\nText: "'+text.replace(/"/g,"'").slice(0,300)+'"\n'+
-   (why?'The student says: "'+why.replace(/"/g,"'").slice(0,400)+'". Accept the claim only if it is plausible and fits the text. If it is obviously entertainment with a study excuse, reject it.\n':'')+
-   'Verdicts: "study" (lectures, tutorials, coding, exam prep, science, maths, study techniques), "distraction" (entertainment, gaming, vlogs, memes, music, celebrity, pranks, fun shorts, general motivation reels), "adult" (porn or sexually explicit, including sexual content hidden behind innocent words), "unsure" (cannot tell).\n'+
-   'Reply with only JSON: {"verdict":"study|distraction|adult|unsure","reason":"one short sentence in Hinglish"}';
-  try{
-    var r=await AI.json(prompt,{modelTier:'quick'});
-    var v=r&&String(r.verdict||'').toLowerCase();
-    if(['study','distraction','adult','unsure'].indexOf(v)<0)return l;
-    return {v:v,reason:String(r.reason||'').slice(0,200)||l.reason,via:'ai'};
-  }catch(e){aiDown(e);l.note='AI abhi nahi chala, rules se check hua.';return l;}
-}
-async function classifyApps(names){
-  var out=names.map(function(n){return fallbackApp(n);});
-  if(!AI)return {rows:out,via:'rules'};
-  var prompt='You sort a student\'s installed phone apps for a focus app.\nCategories: "free" = study/education apps, or utilities nobody gets addicted to (calculator, camera, maps, banking, notes, system tools, reading). "limited" = social media, chat, video, games, shopping, food delivery, streaming, anything that eats time. "short" = apps that are mainly short-video feeds (Moj, Josh, TikTok-like).\n'+
-   'For "limited" and "short" give a sensible daily limit in minutes (5-60). For "free" use 0. Add a very short Hinglish reason.\nApps:\n'+names.map(function(n){return '- '+n;}).join('\n')+
-   '\nReply with only a JSON array, same order: [{"name":"...","type":"free|limited|short","limit":0,"reason":"..."}]';
-  try{
-    var r=await AI.json(prompt,{modelTier:'quick'});
-    if(!Array.isArray(r))return {rows:out,via:'rules'};
-    var rows=names.map(function(n,i){var x=r[i]||{};var t=['free','limited','short'].indexOf(x.type)>=0?x.type:fallbackApp(n).type;
-      var lim=Math.max(0,Math.min(600,Math.round(Number(x.limit)||0)));if(t!=='free'&&lim===0)lim=fallbackApp(n).limit||30;
-      return {name:n,type:t,limit:t==='free'?0:lim,reason:String(x.reason||'').slice(0,80)};});
-    return {rows:rows,via:'ai'};
-  }catch(e){aiDown(e);return {rows:out,via:'rules'};}
-}
-function fallbackApp(n){
-  var k=KNOWN[n.toLowerCase().trim()];
-  if(k)return {name:n,type:k[0],limit:k[1],reason:k[2]};
-  if(STUDY_RE.test(n))return {name:n,type:'free',limit:0,reason:'Padhai se juda lagta hai'};
-  if(DISTRACT_RE.test(n))return {name:n,type:'limited',limit:20,reason:'Entertainment jaisa'};
-  return {name:n,type:'free',limit:0,reason:'Pehchana nahi, utility maan liya. Check kar lo.'};
-}
 
 /* ---------- password ---------- */
 async function pwHash(p,salt){
@@ -494,21 +406,16 @@ async function pwHash(p,salt){
     try{return String(window.AndroidBridge.sha256(salt+':'+p));}catch(e){}
   }
   try{if(window.crypto&&crypto.subtle){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join('');}}catch(e){}
-  return 'h'+hash(salt+':'+p);
+  var h=2166136261,str=salt+':'+p;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return 'h'+(h>>>0);
 }
 var pwFail={n:0,until:0};
 async function pwTry(p){
   var now=Date.now();
   if(now<pwFail.until)return {ok:false,wait:Math.ceil((pwFail.until-now)/1000)};
   if(S.pw&&(await pwHash(p,S.pw.salt))===S.pw.hash){pwFail.n=0;return {ok:true};}
-  pwFail.n++;if(pwFail.n>=3)pwFail.until=now+30000*Math.pow(2,pwFail.n-3);
+  pwFail.n++;if(pwFail.n>=3)pwFail.until=now+30000;
   return {ok:false,left:Math.max(0,3-pwFail.n)};
 }
-function pwBox(ctx,label){
-  if(!S.pw)return '<p class="note warn">Password set nahi hai, isliye override band hai. Setup me password banao.</p>';
-  return '<div class="pwbox"><input type="password" id="pw-'+ctx+'" autocomplete="off" placeholder="Password" aria-label="Password"><button class="btn sm primary" data-act="pw-go" data-ctx="'+ctx+'">'+label+'</button></div><p class="muted tiny" id="pwm-'+ctx+'"></p>';
-}
-function logOver(name,why){S.over.push({ts:Date.now(),date:todayStr(),name:name,why:why});}
 
 /* ---------- session engine ---------- */
 function startSession(c){
@@ -517,391 +424,337 @@ function startSession(c){
   var s={kind:c.kind,strict:c.strict,label:c.label||'',phase:'focus',start:now,phaseStart:now,phaseEnd:null,focusMs:0,round:1,targetHit:false,
     cfg:{focusMin:pom?25:c.focusMin,breakMin:pom?5:(c.kind==='manual'?c.breakMin:0),rounds:c.rounds,target:c.target}};
   if(c.kind!=='stopwatch')s.phaseEnd=now+s.cfg.focusMin*60000;
-  S.session=s;lastResult=null;stopSim();sim={mode:'home',id:null};save();route='timer';
+  S.session=s;lastResult=null;prevClockDigits=[];save();route='timer';
   if(location.hash!=='#timer')location.hash='#timer';else render();
 }
-function startPhase(ph,min,at){var s=S.session;s.phase=ph;s.phaseStart=at;s.phaseEnd=at+min*60000;save();if(route==='timer')render();else paintHeader();}
+function startPhase(ph,min,at){var s=S.session;s.phase=ph;s.phaseStart=at;s.phaseEnd=at+min*60000;prevClockDigits=[];save();if(route==='timer')render();else paintHeader();}
 function advance(){
   var s=S.session,end=s.phaseEnd;
   if(s.phase==='focus'){
-    s.focusMs+=end-s.phaseStart;beep();
+    s.focusMs+=end-s.phaseStart;playRelaxChime();
     if(s.kind==='manual'){if(s.cfg.breakMin>0)startPhase('break',s.cfg.breakMin,end);else{s.phase='done';finish(true);}}
     else if(s.round>=s.cfg.rounds){s.phase='done';finish(true);}
     else startPhase('break',s.cfg.breakMin,end);
   }else{
-    beep();
+    playRelaxChime();
     if(s.kind==='manual'){s.phase='done';finish(true);}
     else{s.round++;startPhase('focus',s.cfg.focusMin,end);}
   }
 }
 function finish(done){
   var s=S.session;if(!s)return;
-  var min=Math.round(liveFocusMs()/60000),un=0;
+  var min=Math.round(liveFocusMs()/60000);
   if(min>0||done)S.sessions.push({id:uid(),ts:s.start,date:todayStr(),min:min,kind:s.kind,strict:s.strict,label:s.label,completed:done});
-  if(done){S.study.items.forEach(function(i){if(i.status==='blocked'){i.status='ok';i.reason='Timer khatam hone ke baad khula';un++;}});}
-  S.session=null;lastResult={completed:done,min:min,unlocked:un,label:s.label};
+  S.session=null;prevClockDigits=[];lastResult={completed:done,min:min,label:s.label};
   $('#overlay').innerHTML='';save();render();
 }
 function tick(){
-  var s=S.session;if(!s){paintNotif();return;}
+  var s=S.session;if(!s)return;
   var now=Date.now();
   if(s.kind==='stopwatch'){
-    if(s.strict&&!s.targetHit&&now-s.phaseStart>=s.cfg.target*60000){s.targetHit=true;beep();save();if(route==='timer')render();return;}
+    if(s.strict&&!s.targetHit&&now-s.phaseStart>=s.cfg.target*60000){s.targetHit=true;playRelaxChime();save();if(route==='timer')render();return;}
   }else if(now>=s.phaseEnd){advance();return;}
-  if(route==='timer')paintTimer();else paintHeader();
+  if(route==='timer')paintFlipTimer();else paintHeader();
 }
-function paintTimer(){
-  var s=S.session,t=$('#tm-time');if(!s||!t)return;
-  var now=Date.now(),txt,prog,sub;
-  if(s.kind==='stopwatch'){var el=now-s.phaseStart,tg=s.cfg.target*60000;txt=clock(Math.floor(el/1000));prog=tg>0?Math.min(1,el/tg):(el%60000)/60000;sub=tg>0?(el>=tg?'Target pura':'Target '+fmtMin(s.cfg.target)):'Bina target';}
-  else{var rem=Math.max(0,s.phaseEnd-now);txt=clock(Math.ceil(rem/1000));prog=1-rem/(s.phaseEnd-s.phaseStart);sub=s.kind==='pomodoro'?'Round '+s.round+' / '+s.cfg.rounds:(s.phase==='break'?'Slot ke baad break':'Manual slot');}
-  t.textContent=txt;$('#tm-ring').style.strokeDashoffset=String(CIRC*(1-prog));$('#tm-sub').textContent=sub;
-  var n=Math.round(prog*60);document.querySelectorAll('#tm-ticks .tk').forEach(function(e,i){e.classList.toggle('on',i<n);});
+
+/* ---------- 3D Paper Flip Clock ---------- */
+function splitDigits(sec){
+  var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  var arr=[];
+  if(h>0){arr.push(p2(h));arr.push(':');}
+  arr.push(p2(m));arr.push(':');arr.push(p2(s));
+  return arr.join('').split('');
+}
+function flipCardHTML(ch,idx){
+  if(ch===':')return '<span class="flip-sep">:</span>';
+  return '<div class="flip-card" data-fi="'+idx+'" data-cur="'+ch+'">'+
+    '<div class="fc-half fc-top"><span>'+ch+'</span></div>'+
+    '<div class="fc-half fc-bot"><span>'+ch+'</span></div>'+
+    '<div class="fc-half fc-flap-top"><span>'+ch+'</span></div>'+
+    '<div class="fc-half fc-flap-bot"><span>'+ch+'</span></div>'+
+  '</div>';
+}
+function paintFlipTimer(){
+  var s=S.session,wrap=$('#flip-clock');if(!s||!wrap)return;
+  var now=Date.now(),sec,prog,sub;
+  if(s.kind==='stopwatch'){
+    var el=now-s.phaseStart,tg=s.cfg.target*60000;
+    sec=Math.floor(el/1000);prog=tg>0?Math.min(100,el/tg*100):((el%60000)/600);
+    sub=tg>0?(el>=tg?'Target complete':'Target '+fmtMin(s.cfg.target)):'Open stopwatch';
+  }else{
+    var rem=Math.max(0,s.phaseEnd-now);
+    sec=Math.ceil(rem/1000);prog=(1-rem/(s.phaseEnd-s.phaseStart))*100;
+    sub=s.kind==='pomodoro'?'Round '+s.round+' of '+s.cfg.rounds:(s.phase==='break'?'Break':'Focus');
+  }
+  var chars=splitDigits(sec);
+  if(prevClockDigits.length!==chars.length){
+    wrap.innerHTML=chars.map(function(ch,i){return flipCardHTML(ch,i);}).join('');
+    prevClockDigits=chars;
+  }else{
+    chars.forEach(function(ch,i){
+      if(ch===':'||prevClockDigits[i]===ch)return;
+      var card=wrap.querySelector('.flip-card[data-fi="'+i+'"]');
+      if(!card)return;
+      var oldVal=prevClockDigits[i];
+      card.querySelector('.fc-top span').textContent=ch;
+      card.querySelector('.fc-bot span').textContent=oldVal;
+      card.querySelector('.fc-flap-top span').textContent=oldVal;
+      card.querySelector('.fc-flap-bot span').textContent=ch;
+      card.classList.remove('flipping');
+      void card.offsetWidth;
+      card.classList.add('flipping');
+      setTimeout(function(){
+        if(!card.isConnected)return;
+        card.querySelector('.fc-bot span').textContent=ch;
+        card.querySelector('.fc-flap-top span').textContent=ch;
+        card.classList.remove('flipping');
+      },510);
+    });
+    prevClockDigits=chars;
+  }
+  var bar=$('#tm-prog');if(bar)bar.style.width=prog.toFixed(1)+'%';
+  var subEl=$('#tm-sub');if(subEl)subEl.textContent=sub;
   paintHeader();
 }
+
 function paintHeader(){
   var t=todayStr(),m=0;S.sessions.forEach(function(x){if(x.date===t)m+=x.min;});
-  m+=Math.round(liveFocusMs()/60000);if(S.sample)m+=sampleFocus(t);
-  $('#hd-today').textContent=fmtMin(m);$('#hd-streak').textContent=String(streak());paintNotif();
+  m+=Math.round(liveFocusMs()/60000);
+  $('#hd-today').textContent=fmtMin(m);
+  $('#hd-streak').textContent=String(streak());
+  var st=isStudyActiveNow(),el=$('#hd-study');
+  if(el){el.className='chip'+(st?' on':'');el.innerHTML='Study <strong>'+(st?'ON':'OFF')+'</strong>';}
 }
-function notifHTML(){
-  var tot=totalToday(),top=topToday(),fm=0,t=todayStr();S.sessions.forEach(function(x){if(x.date===t)fm+=x.min;});fm+=Math.round(liveFocusMs()/60000);
-  var hit=S.apps.filter(function(a){var s=appStatus(a);return s.state==='limit'||s.state==='full';}).length;
-  return '<div class="notif" id="notif"><div class="nh"><i></i><span>focuskrle</span><span>abhi</span></div><div class="nt">Today\'s screen time: '+fmtMin(tot)+'</div><div class="nb">'+(top&&top.u>0?esc(top.n)+' '+fmtMin(top.u):'-')+' · focus '+fmtMin(fm)+' · '+hit+' app limit par</div></div>';
-}
-function paintNotif(){var el=$('#notif');if(el)el.outerHTML=notifHTML();}
+
 function openGiveUp(){
   var s=S.session;if(!s)return;
-  var q=QUOTES[Math.floor(Math.random()*QUOTES.length)],done=Math.round(liveFocusMs()/60000),left='';
-  if(s.kind==='stopwatch'){if(s.cfg.target>0)left=fmtMin(Math.max(1,s.cfg.target-done));}
-  else if(s.phase==='focus')left=fmtMin(Math.max(1,Math.ceil((s.phaseEnd-Date.now())/60000)));
-  var sub=left?'Tune '+done+' min nikaal liye. Bas '+left+' bache hain.':'Tune '+done+' min nikaal liye.';
-  var goal=S.goal.trim()?'<p class="why">Tera goal: <strong>'+esc(S.goal.trim())+'</strong></p>':'';
-  $('#overlay').innerHTML='<div class="ov" role="dialog" aria-modal="true" aria-labelledby="ov-q"><div class="ov-card"><p class="ov-k">Ruk. Pehle ye padh.</p><p id="ov-q" class="ov-q">'+esc(q)+'</p><p>'+esc(sub)+'</p>'+goal+
-    '<div class="ov-b"><button class="btn primary big" data-act="keep-going" id="ov-keep">Wapas kaam pe</button><button class="btn ghost" data-act="confirm-giveup">Fir bhi give up karna hai</button></div></div></div>';
+  var q=QUOTES[Math.floor(Math.random()*QUOTES.length)],done=Math.round(liveFocusMs()/60000);
+  var goal=S.goal.trim()?'<p class="note">Goal: <strong>'+esc(S.goal.trim())+'</strong></p>':'';
+  $('#overlay').innerHTML='<div class="ov" role="dialog" aria-modal="true"><div class="ov-card"><p class="ov-k">Ruko</p><p class="ov-q">'+esc(q)+'</p><p class="muted">Abhi '+done+' min focus hua hai.</p>'+goal+
+    '<div class="stack"><button class="btn primary big" data-act="keep-going" id="ov-keep">Wapas padhai pe</button><button class="btn ghost" data-act="confirm-giveup">Session band karo</button></div></div></div>';
   var k=$('#ov-keep');if(k)k.focus();
 }
 
-/* ---------- views: focus ---------- */
+/* ---------- Focus View ---------- */
 function planText(){
   var p=S.prefs;
   if(p.kind==='manual')return fmtMin(p.focusMin)+' focus'+(p.breakMin>0?' + '+fmtMin(p.breakMin)+' break':'');
-  if(p.kind==='stopwatch')return p.target>0?'Stopwatch, target '+fmtMin(p.target):'Stopwatch, bina target';
-  return p.rounds+' round: '+fmtMin(p.rounds*25)+' focus + '+fmtMin((p.rounds-1)*5)+' break';
+  if(p.kind==='stopwatch')return p.target>0?'Stopwatch · target '+fmtMin(p.target):'Stopwatch · no target';
+  return p.rounds+' rounds · '+fmtMin(p.rounds*25)+' focus + '+fmtMin((p.rounds-1)*5)+' break';
 }
-function numField(label,key,min,max,suf){return '<label class="fld"><span>'+label+'</span><span class="inp"><input type="number" inputmode="numeric" id="p-'+key+'" data-bind="'+key+'" min="'+min+'" max="'+max+'" value="'+S.prefs[key]+'"><em>'+suf+'</em></span></label>';}
+function numField(label,key,min,max,suf){return '<label class="fld"><span>'+label+'</span><span class="inp"><input type="number" inputmode="numeric" data-bind="'+key+'" min="'+min+'" max="'+max+'" value="'+S.prefs[key]+'"><em>'+suf+'</em></span></label>';}
 function resultCard(){
   if(!lastResult)return '';var r=lastResult;
-  var b=r.completed?'<strong>Session pura hua.</strong> '+fmtMin(r.min)+' focus'+(r.label?' ('+esc(r.label)+')':'')+'.'+(r.unlocked?' '+r.unlocked+' blocked study item khul gaye.':'')+' Limit wale apps ab apne daily limit me chalenge.'
-   :'<strong>Session beech me chhoda.</strong> '+fmtMin(r.min)+' count hue. Agli baar pura karenge.';
-  return '<div class="note '+(r.completed?'ok':'warn')+' result"><div class="row sp"><span>'+b+'</span><button class="btn sm" data-act="dismiss-result">Theek hai</button></div></div>';
+  return '<div class="note '+(r.completed?'ok':'warn')+'"><div class="row sp"><span><strong>'+(r.completed?'Session complete':'Session stopped')+'</strong> · '+fmtMin(r.min)+(r.label?' ('+esc(r.label)+')':'')+'</span><button class="btn sm ghost" data-act="dismiss-result">OK</button></div></div>';
 }
 function vSetup0(){
   var p=S.prefs,k=p.kind,f='';
-  var kinds=[['manual','Manual timer','Apna time set karo, slot ke baad break.'],['stopwatch','Stopwatch','Upar ginta rahega, target optional.'],['pomodoro','Pomodoro','25 min kaam, 5 min break. Bas round chuno.']];
-  if(k==='manual')f='<div class="grid2">'+numField('Focus time','focusMin',1,600,'min')+numField('Slot ke baad break','breakMin',0,120,'min')+'</div>';
-  if(k==='stopwatch')f='<div class="grid2">'+numField('Target (strict me zaroori)','target',0,720,'min')+'</div>';
-  if(k==='pomodoro')f='<div class="grid2">'+numField('Kitne round','rounds',1,16,'round')+'</div><p class="note">Fixed hai: har round 25 min focus aur 5 min break.</p>';
+  var kinds=[['pomodoro','Pomodoro','25m work · 5m break'],['manual','Manual','Custom duration'],['stopwatch','Stopwatch','Count up']];
+  if(k==='manual')f='<div class="grid2">'+numField('Focus','focusMin',1,600,'min')+numField('Break','breakMin',0,120,'min')+'</div>';
+  if(k==='stopwatch')f='<div class="grid2">'+numField('Target (Strict me zaroori)','target',0,720,'min')+'</div>';
+  if(k==='pomodoro')f='<div class="grid2">'+numField('Rounds','rounds',1,16,'rounds')+'</div>';
   return '<div class="stack">'+resultCard()+
-  '<section class="card stack"><h2><span class="hl">Naya focus session</span></h2>'+
-   '<div class="opts" role="group" aria-label="Timer type">'+kinds.map(function(x){return '<button class="opt" data-act="set-kind" data-v="'+x[0]+'" aria-pressed="'+(k===x[0])+'"><strong>'+x[1]+'</strong><span>'+x[2]+'</span></button>';}).join('')+'</div>'+f+
-   '<label class="fld"><span>Kya padhna hai?</span><input type="text" id="p-label" data-bind="label" maxlength="60" placeholder="Jaise: Physics, Rotational motion" value="'+esc(p.label)+'"></label>'+
-   '<div class="opts" role="group" aria-label="Focus mode">'+
-    '<button class="opt" data-act="set-strict" data-v="1" aria-pressed="'+p.strict+'"><strong>Strict</strong><span>Timer khatam hone se pehle band nahi hoga.</span></button>'+
-    '<button class="opt" data-act="set-strict" data-v="0" aria-pressed="'+!p.strict+'"><strong>Flexible</strong><span>Give up kar sakte ho, par pehle ek zordaar baat sunni padegi.</span></button></div>'+
-   (p.strict?(HAS_NATIVE?'<p class="note ok">Android strict lock active: focus me non-free apps turant block honge.</p>':'<p class="note">Web page tab band hone se nahi rok sakta. Android app me ye asli lock banega.</p>'):'')+
-   '<p class="muted" id="plan">'+esc(planText())+'</p><button class="btn primary big" data-act="start">Focus shuru karo</button></section>'+
-  '<section class="card stack"><h3>Mera goal</h3><p class="muted tiny">Give up dabate waqt ye line tumhe dikhegi.</p><input type="text" id="goal" data-goal="1" maxlength="120" placeholder="Jaise: is semester me 8+ CGPA" value="'+esc(S.goal)+'" aria-label="Mera goal"></section></div>';
-}
-function dialSVG(){
-  var t='';for(var i=0;i<60;i++){var big=i%5===0,a=(i*6-90)*Math.PI/180,r1=big?88:94,r2=104;
-    t+='<line class="tk'+(big?' big':'')+'" x1="'+(130+r1*Math.cos(a)).toFixed(2)+'" y1="'+(130+r1*Math.sin(a)).toFixed(2)+'" x2="'+(130+r2*Math.cos(a)).toFixed(2)+'" y2="'+(130+r2*Math.sin(a)).toFixed(2)+'"/>';}
-  return '<svg viewBox="0 0 260 260" aria-hidden="true"><circle class="tr" cx="130" cy="130" r="118"/><circle class="pr" id="tm-ring" cx="130" cy="130" r="118" stroke-dasharray="'+CIRC.toFixed(2)+'" stroke-dashoffset="'+CIRC.toFixed(2)+'"/><g id="tm-ticks">'+t+'</g></svg>';
+  '<section class="card stack"><h2>Focus session</h2>'+
+   '<div class="opts">'+kinds.map(function(x){return '<button class="opt" data-act="set-kind" data-v="'+x[0]+'" aria-pressed="'+(k===x[0])+'"><strong>'+x[1]+'</strong><span>'+x[2]+'</span></button>';}).join('')+'</div>'+f+
+   '<div class="grid2"><label class="fld"><span>Topic / Subject</span><input type="text" data-bind="label" maxlength="60" placeholder="e.g. Rotational Motion, DSA" value="'+esc(p.label)+'"></label>'+
+   '<label class="fld"><span>Goal</span><input type="text" data-goal="1" maxlength="100" placeholder="e.g. 9+ CGPA / JEE" value="'+esc(S.goal)+'"></label></div>'+
+   '<div class="opts two">'+
+    '<button class="opt" data-act="set-strict" data-v="1" aria-pressed="'+p.strict+'"><strong>Strict Lock</strong><span>Selected apps & distractions locked until end.</span></button>'+
+    '<button class="opt" data-act="set-strict" data-v="0" aria-pressed="'+!p.strict+'"><strong>Flexible</strong><span>Can stop early if needed.</span></button></div>'+
+   '<div class="row sp"><span class="muted tiny" id="plan">'+esc(planText())+'</span></div>'+
+   '<button class="btn primary big" data-act="start">Start Focus</button></section>'+
+  '<section class="card stack"><div class="row sp"><h3>Study Mode</h3><span class="pill '+(isStudyActiveNow()?'ok':'plain')+'">'+(isStudyActiveNow()?'Active':'Standby')+'</span></div>'+
+   '<label class="sw"><span>Study Mode abhi ON rakho (manual)</span><input type="checkbox" data-act="study-manual" '+(S.study.on?'checked':'')+'></label>'+
+   '<label class="sw"><span>Focus timer / Pomodoro chalte waqt auto-ON karo</span><input type="checkbox" data-act="study-auto" '+(S.study.autoOnFocus?'checked':'')+'></label>'+
+   '<p class="muted tiny">ON hone par YouTube videos, channels, comments aur browser searches topic/goal ke hisaab se check honge. Adult content 24/7 block rehta hai.</p></section></div>';
 }
 function vRunning(){
   var s=S.session,brk=s.phase==='break',ctrl='';
-  var lock='<div class="lockrow"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Strict mode chalu. Timer khatam hone se pehle band nahi hoga.</span></div>';
-  if(brk)ctrl+='<button class="btn big" data-act="skip-break">Break khatam, wapas padhai</button>';
-  if(s.kind==='stopwatch'){if(s.strict&&!s.targetHit)ctrl+=lock;else ctrl+='<button class="btn primary big" data-act="stop-sw">Session khatam karo</button>';}
+  var lock='<div class="lockrow"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Strict mode active — timer khatam hone tak band nahi hoga.</span></div>';
+  if(brk)ctrl+='<button class="btn" data-act="skip-break">Skip break</button>';
+  if(s.kind==='stopwatch'){if(s.strict&&!s.targetHit)ctrl+=lock;else ctrl+='<button class="btn primary big" data-act="stop-sw">Finish session</button>';}
   else if(s.strict)ctrl+=lock;
-  else if(brk)ctrl+='<button class="btn ghost" data-act="end-session">Session yahin khatam</button>';
+  else if(brk)ctrl+='<button class="btn ghost" data-act="end-session">End session</button>';
   else ctrl+='<button class="btn ghost" data-act="giveup">Give up</button>';
-  var chips='<div class="chips">'+S.apps.filter(function(a){return a.type==='free';}).map(function(a){return '<span class="tag go">'+esc(a.name)+'</span>';}).join('')+
-    S.apps.filter(function(a){return a.type!=='free';}).map(function(a){return '<span class="tag '+(brk&&a.limit>0?'':'lock')+'">'+esc(a.name)+(brk&&a.limit>0?'':' (lock)')+'</span>';}).join('')+'</div>';
   return '<div class="stack"><section class="card stack">'+
     '<div class="row sp"><span class="pill '+(s.strict?'bad':'warn')+'">'+(s.strict?'Strict':'Flexible')+' · '+KIND_NAME[s.kind]+'</span>'+(s.label?'<strong>'+esc(s.label)+'</strong>':'')+'</div>'+
-    '<div class="dialwrap">'+dialSVG()+'<div class="dmid"><span class="ph">'+(brk?'Break':'Focus')+'</span><span class="t" id="tm-time">--:--</span><span class="muted tiny" id="tm-sub"></span></div></div>'+ctrl+'</section>'+
-    '<section class="card stack"><h3>'+(brk?'Break me ye khul sakte hain':'Abhi ye lock hain')+'</h3>'+chips+
-    '<p class="muted tiny">'+(brk?'Break me limit wale apps apne daily limit tak chalte hain.':'Free apps chalte rahenge. Baaki sab timer khatam hone tak band.')+'</p></section></div>';
+    '<div class="flip-stage"><span class="flip-phase">'+(brk?'Break':'Focus')+'</span><div class="flip-clock" id="flip-clock"></div><div class="bar flip-progress"><i id="tm-prog" style="width:0%"></i></div><span class="muted tiny" id="tm-sub"></span></div>'+
+    ctrl+'</section>'+
+    '<section class="card stack"><label class="sw"><span>Study Mode</span><input type="checkbox" data-act="study-manual" '+(isStudyActiveNow()?'checked':'')+(s.strict?' disabled':'')+'></label></section></div>';
 }
 
-/* ---------- views: apps ---------- */
-function vApps(){return '<div class="split"><div id="applist" class="stack"></div><aside class="stack"><div id="notifwrap">'+notifHTML()+'</div><div id="phone"></div></aside></div>';}
-function pillFor(a,st){
-  if(st.state==='full')return '<span class="pill bad">Poora block</span>';
-  if(st.state==='focus')return '<span class="pill warn">Focus me lock</span>';
-  if(st.state==='limit')return '<span class="pill bad">Limit khatam</span>';
-  return '<span class="pill ok">'+st.left+' min bache</span>';
-}
-function appRow(a){
-  var st=appStatus(a),used=usedOn(a,todayStr()),em=emergToday(a.id),px=pwxToday(a.id),eff=a.limit+em+px;
-  var pct=a.limit===0?100:Math.min(100,used/Math.max(1,eff)*100),locked=!!(S.session&&S.session.strict);
-  var opts=['limited','short','free'].map(function(t){return '<option value="'+t+'"'+(a.type===t?' selected':'')+'>'+TYPE_NAME[t]+'</option>';}).join('');
-  return '<article class="arow"><div class="arow-top"><span class="ico t-'+a.type+'">'+esc(initials(a.name))+'</span><div class="nm"><strong>'+esc(a.name)+'</strong><span class="muted tiny">'+(a.limit===0?'Poori tarah block':used+' / '+a.limit+(em?' + '+em+' emergency':'')+(px?' + '+px+' password':'')+' min aaj')+'</span></div>'+pillFor(a,st)+'</div>'+
-   '<div class="bar'+(pct>=90?' hot':'')+'"><i style="width:'+pct+'%"></i></div><div class="arow-ctl">'+
-   '<label class="fld"><span>Daily limit</span><span class="inp"><input type="number" inputmode="numeric" min="1" max="600" data-act="limit" data-id="'+a.id+'" value="'+(a.limit||a.prev)+'" '+(locked||a.limit===0?'disabled':'')+' aria-label="'+esc(a.name)+' daily limit"><em>min</em></span></label>'+
-   '<label class="sw"><input type="checkbox" data-act="toggle-block" data-id="'+a.id+'" '+(a.limit===0?'checked':'')+(locked?' disabled':'')+'>Poora block</label>'+
-   '<label class="sw"><input type="checkbox" data-act="toggle-pw" data-id="'+a.id+'" '+(a.pw!==false?'checked':'')+(locked?' disabled':'')+'>Password lock</label>'+
-   '<select data-act="set-type" data-id="'+a.id+'" aria-label="'+esc(a.name)+' category"'+(locked?' disabled':'')+'>'+opts+'</select>'+
-   '<button class="btn sm danger" data-act="del-app" data-confirm="1" data-id="'+a.id+'"'+(locked?' disabled':'')+'>Hatao</button></div></article>';
-}
-function scanPanel(){
-  if(!scan)return '<section class="card stack"><div class="row sp"><h2><span class="hl">Apps sort karo</span></h2><span class="pill '+(AI?'ok':'plain')+'">'+(AI?'AI ON':'Rules se')+'</span></div>'+
-    '<p class="muted">'+(HAS_NATIVE?'Phone ke installed apps ki list niche hai.':'Phone ke apps ki list do.')+' Padhai aur utility apps Free me, aur time khane wale apps limit list me daal sakte ho.</p>'+
-    '<textarea id="scan-in" aria-label="Apps ki list" placeholder="Ek line me ek app">'+esc(scanText)+'</textarea>'+
-    '<div class="row"><button class="btn primary" data-act="scan-go"'+(busy?' disabled':'')+'>'+(busy?'Sort ho raha hai...':'Sort karo')+'</button>'+
-    (HAS_NATIVE?'<button class="btn" data-act="scan-phone">Phone se apps reload karo</button>':'')+'</div></section>';
-  var rows=scan.rows.map(function(r,i){
-    return '<tr><td><strong>'+esc(r.name)+'</strong><br><span class="muted tiny">'+esc(r.reason||'')+'</span></td><td><select data-scan="type" data-i="'+i+'" aria-label="'+esc(r.name)+' category"><option value="free"'+(r.type==='free'?' selected':'')+'>Free</option><option value="limited"'+(r.type==='limited'?' selected':'')+'>Limit</option><option value="short"'+(r.type==='short'?' selected':'')+'>Shorts</option></select></td>'+
-     '<td><input type="number" min="0" max="600" data-scan="limit" data-i="'+i+'" value="'+r.limit+'" aria-label="'+esc(r.name)+' limit" style="width:80px;min-height:38px"></td></tr>';}).join('');
-  var nf=scan.rows.filter(function(r){return r.type==='free';}).length;
-  return '<section class="card stack"><div class="row sp"><h2><span class="hl">Sort ho gaya</span></h2><span class="pill '+(scan.via==='ai'?'ok':'plain')+'">'+(scan.via==='ai'?'AI ne kiya':'Rules se hua')+'</span></div>'+
-    '<p class="muted">'+nf+' app Free me, '+(scan.rows.length-nf)+' limit list me. Galat lage to category badal do.</p><div class="tw"><table class="scan"><thead><tr><th>App</th><th>Category</th><th>Limit (min)</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div class="row"><button class="btn primary" data-act="scan-apply">Apply karo</button><button class="btn ghost" data-act="scan-cancel">Cancel</button></div></section>';
-}
-function renderAppList(){
-  var el=$('#applist');if(!el)return;
-  var lim=S.apps.filter(function(a){return a.type==='limited';}),sh=S.apps.filter(function(a){return a.type==='short';}),fr=S.apps.filter(function(a){return a.type==='free';}),locked=S.session&&S.session.strict;
-  el.innerHTML=(locked?'<div class="note warn">Strict session chal raha hai. Limits badalna aur apps hatana abhi band hai.</div>':'')+scanPanel()+
-   '<section class="card stack"><h2><span class="hl">Block list: limit wale apps</span></h2><p class="muted">Focus ho ya na ho, daily limit hi chalegi. Limit ke baad emergency me sirf 20 min tak, uske baad password.</p>'+(lim.length?lim.map(appRow).join(''):'<p class="muted">Abhi koi app nahi.</p>')+'</section>'+
-   '<section class="card stack"><h2><span class="hl">Reels / Shorts</span></h2><p class="muted">Har app ke short-video section ka alag chhota time.</p>'+(sh.length?sh.map(appRow).join(''):'<p class="muted">Abhi koi app nahi.</p>')+'</section>'+
-   '<section class="card stack"><h2><span class="hl">Free apps</span></h2><p class="muted">Padhai ke ya bekaar ke apps. Koi limit nahi.</p><div class="list">'+(fr.length?fr.map(function(a){return '<div class="frow"><strong>'+esc(a.name)+'</strong><span class="row"><button class="btn sm ghost" data-act="to-limited" data-id="'+a.id+'"'+(locked?' disabled':'')+'>Block list me daalo</button><button class="btn sm danger" data-act="del-app" data-confirm="1" data-id="'+a.id+'"'+(locked?' disabled':'')+'>Hatao</button></span></div>';}).join(''):'<p class="muted">Abhi koi app nahi.</p>')+'</div></section>'+
-   '<section class="card stack"><h3>Block list me khud se app jodo</h3><div class="grid2"><label class="fld"><span>Naam</span><input type="text" id="add-name" maxlength="40" placeholder="Jaise: Telegram"></label>'+
-   '<label class="fld"><span>Category</span><select id="add-type"><option value="limited">Limit wale</option><option value="short">Reels / Shorts</option><option value="free">Free</option></select></label>'+
-   '<label class="fld"><span>Daily limit</span><span class="inp"><input type="number" inputmode="numeric" id="add-limit" min="0" max="600" value="30"><em>min</em></span></label></div>'+
-   '<p class="muted tiny">Limit 0 daaloge to app poori tarah block ho jayega.</p><button class="btn primary" data-act="add-app"'+(locked?' disabled':'')+'>App jodo</button></section>';
-}
-function tile(a){var st=appStatus(a),s2='';if(a.type!=='free')s2=st.state==='open'?'<span class="st">'+st.left+' min</span>':'<span class="st lk">LOCK</span>';
-  return '<button class="tile" data-act="open-app" data-id="'+a.id+'"><span class="ico t-'+a.type+'">'+esc(initials(a.name))+'</span><span class="nmx">'+esc(a.name)+'</span>'+s2+'</button>';}
-function renderPhone(){
-  var el=$('#phone');if(!el)return;var inner='',a=sim.id?app(sim.id):null;
-  if(sim.mode==='home'||!a){inner='<div class="home"><div class="homehd"><span>Demo phone</span><span>'+(S.session&&S.session.phase==='focus'?'Focus chal raha':'Focus band')+'</span></div><div class="tiles">'+S.apps.map(tile).join('')+'</div></div>';}
-  else if(sim.mode==='open'){
-    var st=appStatus(a),used=usedOn(a,todayStr()),eff=a.limit+emergToday(a.id)+pwxToday(a.id),free=a.type==='free';
-    inner='<div class="scr"><div class="scr-top"><strong>'+esc(a.name)+'</strong><button class="btn sm" data-act="close-app">Band karo</button></div><div class="scr-body"><div class="big">'+used+(free?'':'<small class="muted" style="font-size:18px"> / '+eff+'</small>')+'</div><p class="muted">min aaj use hua</p>'+
-     (free?'':'<div class="bar'+(st.left<=3?' hot':'')+'"><i style="width:'+Math.min(100,used/Math.max(1,eff)*100)+'%"></i></div><p>'+(st.state==='open'?st.left+' min bache':'')+'</p>')+'<button class="btn sm ghost" data-act="skip5">5 min aage badhao</button></div></div>';
+/* ---------- Apps View (No Demo Phone, No Screen Time Clutter, Tap-to-Pick Apps!) ---------- */
+function vApps(){
+  var sg=S.scrollGuard,locked=!!(S.session&&S.session.strict);
+  var modeBar='<div class="row sp"><h2>Apps & Guards</h2><div class="seg"><button data-act="apps-mode" data-v="auto" aria-pressed="'+(appsMode==='auto')+'">Auto Suggest</button><button data-act="apps-mode" data-v="manual" aria-pressed="'+(appsMode==='manual')+'">Manual Pick</button></div></div>';
+
+  var pickerHTML='';
+  if(appsMode==='auto'){
+    var sug=installedApps.filter(function(it){return it.suggested&&!S.apps.some(function(a){return a.pkg===it.pkg;});});
+    pickerHTML='<section class="card stack"><h3>Auto Suggest</h3><p class="muted tiny">Kya in distracting apps ko block / limit list me daalna hai? Tick karke apply karo.</p>'+
+      (sug.length?'<div class="picker-list">'+sug.map(function(it){
+        return '<label class="p-item"> '+appIconHTML(it.name,it.pkg)+'<div class="p-meta"><strong>'+esc(it.name)+'</strong><span class="muted tiny">'+(it.hasShortSection?'Includes Reels / Shorts guard':'Daily limit 30m')+'</span></div><input type="checkbox" data-act="auto-chk" data-pkg="'+esc(it.pkg)+'" '+(autoChecked[it.pkg]?'checked':'')+'></label>';
+      }).join('')+'</div><button class="btn primary" data-act="apply-auto"'+(locked?' disabled':'')+'>Selected apps add karo</button>':
+      '<p class="note ok">Saare suggested apps already list me hain ya tum Manual Pick se aur add kar sakte ho.</p>')+'</section>';
   }else{
-    var s2=appStatus(a),em=emergToday(a.id),rem=20-em,title,msg,extra='';
-    if(s2.state==='focus'){title='Focus chal raha hai';msg=a.name+' timer khatam hone ke baad khulega.';}
-    else if(s2.state==='full'){title=a.name+' block hai';msg='Ye app poori tarah block hai.';}
-    else{title=a.type==='short'?'Bas, aaj ke liye kaafi':'Aaj ka limit khatam';msg=a.name+' ka aaj ka time khatam.';
-      if(rem>0)extra='<div class="emg">'+[5,10,15,20].filter(function(v){return v<=rem;}).map(function(v){return '<button class="btn sm" data-act="emergency" data-id="'+a.id+'" data-v="'+v+'">Emergency +'+v+'</button>';}).join('')+'</div><p class="muted tiny">Emergency me aaj kul 20 min tak mil sakta hai.</p>';
-      else if(a.pw!==false)extra='<p class="tiny">Emergency bhi khatam. Aage sirf password se.</p>'+pwBox('app-'+a.id,'Password se 15 min kholo');
-      else extra='<p class="tiny">Emergency khatam. Ab kal milega.</p>';}
-    inner='<div class="scr blocked"><div class="scr-top"><strong>'+esc(a.name)+'</strong></div><div class="scr-body"><h3>'+esc(title)+'</h3><p>'+esc(msg)+'</p>'+extra+'<button class="btn sm" data-act="close-app">Home</button></div></div>';
+    var q=appSearch.trim().toLowerCase();
+    var filtered=installedApps.filter(function(it){return !q||it.name.toLowerCase().indexOf(q)>=0;});
+    pickerHTML='<section class="card stack"><h3>Phone Apps se chuno</h3>'+
+      '<input type="text" id="app-search" placeholder="App search karo..." value="'+esc(appSearch)+'">'+
+      '<div class="picker-list">'+filtered.slice(0,50).map(function(it){
+        var added=S.apps.some(function(a){return a.pkg===it.pkg&&a.type!=='short';});
+        var shortAdded=it.hasShortSection&&S.apps.some(function(a){return a.pkg===it.pkg&&a.type==='short';});
+        var shortBtn=it.hasShortSection?'<button class="btn sm '+(shortAdded?'ghost':'primary')+'" data-act="pick-short" data-pkg="'+esc(it.pkg)+'" data-name="'+esc(it.name)+'"'+(shortAdded||locked?' disabled':'')+'>'+(shortAdded?'Shorts Added':'+ Shorts')+'</button>':'';
+        return '<div class="p-item'+(added?' sel':'')+'">'+appIconHTML(it.name,it.pkg)+
+          '<div class="p-meta"><strong>'+esc(it.name)+'</strong><span class="muted tiny">'+(added?'In block list':it.pkg)+'</span></div>'+
+          '<div class="row">'+shortBtn+'<button class="btn sm '+(added?'ghost':'primary')+'" data-act="pick-app" data-pkg="'+esc(it.pkg)+'" data-name="'+esc(it.name)+'"'+(added||locked?' disabled':'')+'>'+(added?'Added':'+ Add')+'</button></div></div>';
+      }).join('')+'</div></section>';
   }
-  el.innerHTML='<div class="phone">'+inner+'</div><p class="muted tiny" style="text-align:center;margin-top:10px">Demo: app kholne par 1 second = 1 minute use hota hai.</p>';
-}
-function stopSim(){if(simTimer){clearInterval(simTimer);simTimer=null;}}
-function openApp(id){var a=app(id);if(!a)return;stopSim();if(appStatus(a).state==='open'){sim={mode:'open',id:id};simTimer=setInterval(simTick,1000);}else sim={mode:'blocked',id:id};renderPhone();}
-function simTick(){var a=sim.id?app(sim.id):null;if(!a||sim.mode!=='open'){stopSim();return;}addUsage(a.id,1);if(appStatus(a).state!=='open'){stopSim();sim={mode:'blocked',id:a.id};}renderPhone();refreshList();paintNotif();}
-function refreshList(){var ae=document.activeElement,el=$('#applist');if(route!=='apps'||!el||scan)return;if(ae&&el.contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))return;renderAppList();}
 
-/* ---------- views: study ---------- */
-var studyRes=null,studyKind='yt';
-function itemOpen(i){return i.status==='ok'||(i.until&&i.until>Date.now());}
-function vStudy(){
-  var on=S.study.on,items=S.study.items,locked=!!(S.session&&S.session.strict);
-  var ok=items.filter(function(i){return i.status==='ok';}),bl=items.filter(function(i){return i.status==='blocked';}),ad=items.filter(function(i){return i.status==='adult';});
-  function li(i,del){var open=i.until&&i.until>Date.now()?' <span class="pill warn">Password se khula</span>':'';
-    return '<div class="li"><div><strong>'+esc(i.name)+'</strong>'+open+'<br><span class="muted tiny">'+SKIND[i.kind]+(i.reason?' · '+esc(i.reason):'')+(i.via==='ai'?' · AI':'')+'</span></div>'+(del?'<button class="btn sm ghost" data-act="del-study" data-id="'+i.id+'">Hatao</button>':'')+'</div>';}
-  var res='';
-  if(studyRes&&studyRes.pending)res='<div class="verdict"><strong>Check ho raha hai...</strong><span class="muted tiny">Naam aur type check ho raha hai.</span></div>';
-  else if(studyRes){
-    var it=items.filter(function(x){return x.id===studyRes.id;})[0];
-    if(it){var cls=it.status==='ok'?'ok':it.status==='adult'?'bad':'warn',head=it.status==='ok'?'Padhai ka hai. Khol sakte ho.':it.status==='adult'?'Adult content. Block.':'Padhai ka nahi lag raha. Block.';
-      var body='';
-      if(it.status==='blocked'){
-        body='<p class="muted tiny">Agar ye sach me padhai ka hai to apni baat likho, dobara check hoga.</p>'+
-         '<textarea id="ap-'+it.id+'" aria-label="Meri baat" placeholder="Jaise: ye channel DSA ke lectures daalta hai, kal ke test ke liye chahiye">'+esc(it.said||'')+'</textarea>'+
-         '<div class="row"><button class="btn primary sm" data-act="appeal" data-id="'+it.id+'"'+(busy?' disabled':'')+'>Meri baat suno</button></div>'+
-         (it.appealed?'<p class="note warn">Dobara check hua, par abhi bhi padhai ka nahi laga. Timer khatam hone ka intezaar karo ya password se kholo.</p>':'')+
-         '<p class="muted tiny">Ya password se 20 min ke liye kholo:</p>'+pwBox('st-'+it.id,'Kholo (20 min)');
-      }else if(it.status==='adult'){body='<p class="muted tiny">Isko sirf password se 10 min ke liye khol sakte ho.</p>'+pwBox('st-'+it.id,'Kholo (10 min)');}
-      else if(it.appealed)body='<p class="muted tiny">Tumhari baat sunkar approve hua.</p>';
-      res='<div class="verdict '+cls+'"><div class="vh"><span class="pill '+cls+'">'+head+'</span><span class="pill plain">'+(it.via==='ai'?'AI ne dekha':'Rules se dekha')+'</span></div><strong>'+esc(it.name)+'</strong><span class="muted">'+esc(it.reason||'')+'</span>'+(studyRes.note?'<span class="muted tiny">'+esc(studyRes.note)+'</span>':'')+body+'</div>';}
-  }
-  return '<div class="stack"><section class="card stack"><div class="row sp"><h2><span class="hl">Study mode</span></h2><label class="sw"><input type="checkbox" data-act="study-toggle" '+(on?'checked':'')+(locked?' disabled':'')+'>Chalu</label></div>'+
-   '<p class="muted">YouTube channel, video/Short ya search kholne se pehle yahan check hota hai ki wo padhai ka hai ya nahi. Android browser me adult URL bhi automatic block hote hain.</p>'+
-   (locked?'<p class="note warn">Strict session me study mode band nahi kar sakte.</p>':'')+'</section>'+
-  '<section class="card stack"><h3>Kya kholna hai?</h3><div class="seg" role="group" aria-label="Type">'+Object.keys(SKIND).map(function(k){return '<button data-act="st-kind" data-v="'+k+'" aria-pressed="'+(studyKind===k)+'">'+SKIND[k]+'</button>';}).join('')+'</div>'+
-   '<label class="fld"><span>'+(studyKind==='yt'?'Channel ka naam':studyKind==='ytv'?'Video ya Short ka title':studyKind==='search'?'Kya search karna hai':'Website ka naam ya address')+'</span><input type="text" id="st-name" maxlength="120" placeholder="'+(studyKind==='yt'?'Jaise: Apna College':studyKind==='ytv'?'Jaise: Integration by parts in 10 min':studyKind==='search'?'Jaise: kirchhoff law numericals':'Jaise: geeksforgeeks.org')+'"></label>'+
-   '<button class="btn primary" data-act="study-check"'+(busy?' disabled':'')+'>'+(busy?'Check ho raha hai...':'Check karo')+'</button>'+res+'</section>'+
-  '<section class="card stack"><h3>Allowed (padhai)</h3><div class="list">'+(ok.length?ok.map(function(i){return li(i,true);}).join(''):'<p class="muted">Abhi kuch approve nahi hua.</p>')+'</div></section>'+
-  '<section class="card stack"><h3>Timer khatam hone tak blocked</h3><div class="list">'+(bl.length?bl.map(function(i){return li(i,true);}).join(''):'<p class="muted">Kuch blocked nahi.</p>')+'</div></section>'+
-  '<section class="card stack"><h3>Adult: hamesha blocked</h3><p class="muted tiny">Ye sirf password se 10 min ke liye khulte hain, aur har baar Stats me ginti hoti hai.</p><div class="list">'+(ad.length?ad.map(function(i){return li(i,false);}).join(''):'<p class="muted">Abhi kuch nahi.</p>')+'</div></section></div>';
-}
-async function studyCheck(){
-  if(busy)return;var name=$('#st-name').value.trim();if(!name){toast('Pehle naam likho');return;}
-  busy=true;studyRes={pending:true};render();
-  var r;
-  if(!S.study.on){r=localJudge(name);if(r.v!=='adult')r={v:'study',reason:'Study mode band hai, isliye check nahi hua.',via:'rules'};}
-  else r=await judge(studyKind,name,'');
-  var st=r.v==='study'?'ok':r.v==='adult'?'adult':'blocked';
-  var ex=S.study.items.filter(function(i){return i.name.toLowerCase()===name.toLowerCase()&&i.kind===studyKind;})[0];
-  if(ex){ex.status=st;ex.reason=r.reason;ex.via=r.via;ex.appealed=false;}
-  else{ex={id:uid(),kind:studyKind,name:name,status:st,reason:r.reason,via:r.via};S.study.items.unshift(ex);}
-  busy=false;studyRes={id:ex.id,note:r.note};save();render();
-}
-async function studyAppeal(id){
-  var it=S.study.items.filter(function(i){return i.id===id;})[0],ta=$('#ap-'+id);if(!it||busy)return;
-  var said=ta?ta.value.trim():'';if(said.length<8){toast('Thoda detail me likho ki ye padhai ka kyun hai');return;}
-  busy=true;it.said=said;render();
-  var r=await judge(it.kind,it.name,said);
-  it.appealed=true;it.reason=r.reason;it.via=r.via;
-  if(r.v==='study'){it.status='ok';}else if(r.v==='adult'){it.status='adult';}
-  busy=false;studyRes={id:id,note:r.note};save();render();
+  var rulesHTML=S.apps.length?S.apps.map(function(a){
+    var opts=['limited','short','free'].map(function(t){return '<option value="'+t+'"'+(a.type===t?' selected':'')+'>'+TYPE_NAME[t]+'</option>';}).join('');
+    return '<article class="arow"><div class="arow-top">'+appIconHTML(a.name,a.pkg)+'<div class="nm"><strong>'+esc(a.name)+'</strong><span class="muted tiny">'+(a.type==='free'?'Unlimited (Free)':a.limit===0?'Poora block':'Limit: '+a.limit+' min / day')+'</span></div><span class="pill '+(a.type==='free'?'ok':a.limit===0?'bad':'warn')+'">'+TYPE_NAME[a.type]+'</span></div>'+
+      '<div class="arow-ctl">'+
+      '<label class="fld"><span>Limit (min)</span><input type="number" inputmode="numeric" min="0" max="600" data-act="limit" data-id="'+a.id+'" value="'+a.limit+'" '+(locked||a.type==='free'?'disabled':'')+'></label>'+
+      '<select data-act="set-type" data-id="'+a.id+'"'+(locked?' disabled':'')+'>'+opts+'</select>'+
+      '<label class="sw" title="Password override"><input type="checkbox" data-act="toggle-pw" data-id="'+a.id+'" '+(a.pw!==false?'checked':'')+(locked||a.type==='free'?' disabled':'')+'></label>'+
+      '<button class="btn sm danger" data-act="del-app" data-id="'+a.id+'"'+(locked?' disabled':'')+'>Remove</button></div></article>';
+  }).join(''):'<p class="muted">Abhi koi app block/limit list me nahi hai. Upar se khud chuno.</p>';
+
+  var guardsHTML='<section class="card stack"><h3>Scroll & Doom-Scrolling Guards</h3>'+
+    '<label class="sw"><span>Reels / Shorts Scroll Counter</span><input type="checkbox" data-act="sg-counter" '+(sg.scrollCounterOn?'checked':'')+'></label>'+
+    '<label class="sw"><span>Doom-Scrolling Guard (quotes & warning)</span><input type="checkbox" data-act="sg-doom" '+(sg.doomScrollOn?'checked':'')+'></label>'+
+    (sg.doomScrollOn?'<div class="grid2"><label class="fld"><span>Action</span><select data-act="sg-mode"><option value="banner"'+(sg.doomMode==='banner'?' selected':'')+'>Side warning banner</option><option value="block"'+(sg.doomMode==='block'?' selected':'')+'>Full-screen block</option></select></label>'+
+      '<label class="fld"><span>Scroll threshold</span><input type="number" min="3" max="50" data-act="sg-thresh" value="'+sg.doomThreshold+'"></label></div>':'')+
+    '</section>';
+
+  return '<div class="stack">'+modeBar+pickerHTML+guardsHTML+
+    '<section class="card stack"><h3>Tumhari App Rules</h3>'+rulesHTML+'</section></div>';
 }
 
-/* ---------- views: stats ---------- */
-function sumFocus(f,t){var m=0;eachDay(f,t,function(d){m+=focusMinOn(d);});return m;}
+/* ---------- Stats View (ONLY place showing screen time; exact Day/Week/Month) ---------- */
 function vStats(){
-  var bs=buckets(statPeriod),vals=bs.map(function(b){return sumFocus(b.from,b.to);}),max=Math.max.apply(null,vals.concat([1])),total=vals.reduce(function(a,b){return a+b;},0);
-  var cols=bs.map(function(b,i){var v=vals[i],h=v>0?Math.max(3,v/max*100):0;return '<div class="col"><span class="v">'+(v?(v>=60?(v/60).toFixed(1)+'h':v+'m'):'0')+'</span><div class="barzone"><div class="b'+(i===bs.length-1?' cur':'')+'" style="height:'+h+'%"></div></div><span class="l">'+esc(b.label)+'</span></div>';}).join('');
-  var days=rangeDays(statPeriod),per=statPeriod==='day'?'Aaj':statPeriod==='week'?'Pichhle 7 din':'Pichhle 30 din';
-  var rows=S.apps.map(function(a){var m=0;days.forEach(function(d){m+=usedOn(a,d);});return {a:a,m:m};}).filter(function(r){return r.m>0;}).sort(function(x,y){return y.m-x.m;}).slice(0,10);
-  var amax=Math.max.apply(null,rows.map(function(r){return r.m;}).concat([1])),sh=0,fr=0,tot=0;
-  S.apps.forEach(function(a){days.forEach(function(d){var u=usedOn(a,d);tot+=u;if(a.type==='short')sh+=u;});});days.forEach(function(d){fr+=focusMinOn(d);});
-  if(statPeriod==='day'&&HAS_NATIVE&&nativeUsageSummary&&nativeUsageSummary.hasUsageAccess&&!S.sample){tot=nativeUsageSummary.totalMinutes||tot;}
-  var ov=S.over.filter(function(o){return days.indexOf(o.date)>=0;}).length;
-  var ttl=statPeriod==='day'?'pichhle 7 din':statPeriod==='week'?'pichhle 6 hafte':'pichhle 6 mahine',recent=S.sessions.slice(-6).reverse();
-  return '<div class="stack">'+(S.sample?'<div class="note warn"><div class="row sp"><span>Ye sample data hai taaki look dikhe. Tumhare real session aur use iske saath judte hain.</span><button class="btn sm" data-act="drop-sample">Sample hatao</button></div></div>':'')+
-  '<div class="row sp"><h2><span class="hl">Stats</span></h2><div class="seg" role="group" aria-label="Period">'+[['day','Din'],['week','Hafta'],['month','Mahina']].map(function(x){return '<button data-act="period" data-v="'+x[0]+'" aria-pressed="'+(statPeriod===x[0])+'">'+x[1]+'</button>';}).join('')+'</div></div>'+
-  '<div class="grid2"><div class="card"><span class="muted tiny">Kul screen time · '+per+'</span><div class="mono" style="font-size:26px;font-weight:700">'+fmtMin(tot)+'</div></div><div class="card"><span class="muted tiny">Focus · '+per+'</span><div class="mono" style="font-size:26px;font-weight:700">'+fmtMin(fr)+'</div></div><div class="card"><span class="muted tiny">Password override</span><div class="mono" style="font-size:26px;font-weight:700">'+ov+' baar</div></div></div>'+
-  '<section class="card"><h3>Focus ke ghante</h3><p class="muted tiny">'+ttl+' · kul '+fmtMin(total)+'</p><div class="chart" role="img" aria-label="Focus time '+ttl+': kul '+fmtMin(total)+'">'+cols+'</div></section>'+
-  '<section class="card stack"><h3>App ke hisaab se screen time</h3><p class="muted tiny">'+per+'</p>'+
-   (rows.length?rows.map(function(r){return '<div class="abar t-'+r.a.type+'"><span class="nmx">'+esc(r.a.name)+'</span><div class="bar"><i style="width:'+(r.m/amax*100)+'%"></i></div><span class="mono">'+fmtMin(r.m)+'</span></div>';}).join(''):'<p class="muted">Is period me kuch use nahi hua.</p>')+
-   '<div class="legend"><span><i style="background:var(--ice)"></i>Free</span><span><i style="background:var(--warn)"></i>Limit wale</span><span><i style="background:var(--bad)"></i>Reels / Shorts</span></div><p class="note">Reels/Shorts pe '+fmtMin(sh)+' gaya.</p></section>'+
-  '<section class="card stack"><h3>Pichhle sessions</h3>'+(recent.length?'<div class="list">'+recent.map(function(r){return '<div class="li"><div><strong>'+fmtMin(r.min)+' · '+KIND_NAME[r.kind]+'</strong><br><span class="muted tiny">'+fmtDate(r.date)+(r.label?' · '+esc(r.label):'')+'</span></div><span class="pill '+(r.completed?'ok':'warn')+'">'+(r.completed?'Pura':'Beech me chhoda')+'</span></div>';}).join('')+'</div>':'<p class="muted">Abhi koi session nahi hua.</p>')+'</section></div>';
+  var rep=usageReport||{totalSeconds:0,totalMinutes:0,focusMinutes:focusMinOn(todayStr()),topApps:[],daily:[],scrollTotalToday:0};
+  var perLabel=statPeriod==='day'?'Aaj':statPeriod==='week'?'Last 7 days':'Last 30 days';
+  var totSec=rep.totalSeconds||0;
+  var ov=S.over.length;
+  var daily=rep.daily||[];
+  var maxSec=Math.max.apply(null,daily.map(function(d){return d.seconds||0;}).concat([60]));
+
+  var cols=daily.slice(-7).map(function(d,i,arr){
+    var s=d.seconds||0,h=s>0?Math.max(4,s/maxSec*100):0;
+    return '<div class="col"><span class="v">'+fmtSec(s)+'</span><div class="barzone"><div class="b'+(i===arr.length-1?' cur':'')+'" style="height:'+h+'%"></div></div><span class="l">'+esc(fmtDate(d.date))+'</span></div>';
+  }).join('');
+
+  var topList=rep.topApps||[];
+  var amax=Math.max.apply(null,topList.map(function(r){return r.seconds||0;}).concat([60]));
+
+  return '<div class="stack">'+
+    '<div class="row sp"><h2>Stats</h2><div class="seg"><button data-act="period" data-v="day" aria-pressed="'+(statPeriod==='day')+'">Din</button><button data-act="period" data-v="week" aria-pressed="'+(statPeriod==='week')+'">Hafta</button><button data-act="period" data-v="month" aria-pressed="'+(statPeriod==='month')+'">Mahina</button></div></div>'+
+    (HAS_NATIVE&&!rep.hasUsageAccess?'<div class="note warn">Exact stats ke liye Setup me Usage Access ON karo.</div>':'')+
+    '<div class="grid3">'+
+      '<div class="card"><span class="muted tiny">Screen time · '+perLabel+'</span><div class="mono" style="font-size:22px;font-weight:700;margin-top:4px">'+fmtSec(totSec)+'</div></div>'+
+      '<div class="card"><span class="muted tiny">Focus today</span><div class="mono" style="font-size:22px;font-weight:700;margin-top:4px">'+fmtMin(rep.focusMinutes||0)+'</div></div>'+
+      '<div class="card"><span class="muted tiny">Reels / Shorts scrolled</span><div class="mono" style="font-size:22px;font-weight:700;margin-top:4px">'+(rep.scrollTotalToday||0)+'</div></div>'+
+    '</div>'+
+    (cols?'<section class="card"><h3>Daily Screen Time</h3><div class="chart">'+cols+'</div></section>':'')+
+    '<section class="card stack"><h3>App-by-app usage ('+perLabel+')</h3>'+
+      (topList.length?topList.map(function(r){
+        return '<div class="abar t-'+(r.type||'untracked')+'"><span class="nmx">'+esc(r.name)+'</span><div class="bar"><i style="width:'+(r.seconds/amax*100)+'%"></i></div><span class="mono">'+fmtSec(r.seconds)+'</span></div>';
+      }).join(''):'<p class="muted">Abhi koi usage record nahi mila.</p>')+
+    '</section>'+
+    '<section class="card stack"><div class="row sp"><h3>Focus sessions</h3><span class="muted tiny">Password overrides: '+ov+'</span></div>'+
+      (S.sessions.length?'<div class="list">'+S.sessions.slice(-6).reverse().map(function(r){
+        return '<div class="li"><div><strong>'+fmtMin(r.min)+' · '+KIND_NAME[r.kind]+'</strong><br><span class="muted tiny">'+fmtDate(r.date)+(r.label?' · '+esc(r.label):'')+'</span></div><span class="pill '+(r.completed?'ok':'warn')+'">'+(r.completed?'Done':'Stopped')+'</span></div>';
+      }).join('')+'</div>':'<p class="muted">Abhi koi session nahi hua.</p>')+
+    '</section></div>';
 }
 
-/* ---------- views: plan ---------- */
+/* ---------- Plan View ---------- */
 function schedStart(it){return new Date(it.date+'T'+it.time);}
 function dueItem(){if(S.session)return null;var now=Date.now();for(var i=0;i<S.schedule.length;i++){var it=S.schedule[i];if(it.done||it.skip)continue;var st=schedStart(it).getTime();if(now>=st&&now<st+Math.max(60,it.dur)*60000)return it;}return null;}
 function paintBanner(){
-  var el=$('#banner');if(!el)return;
-  var html='';
-  if(HAS_NATIVE&&!permBannerDismissed&&nativePermsCache&&!nativePermsCache.allGranted){
-    html+='<div class="perm-banner"><div><strong>Blocking ke liye permissions ON karo</strong><br><span class="tiny">Usage access, Accessibility, Overlay ya Notifications me se koi OFF hai.</span></div><div class="row"><button class="btn sm primary" data-act="perm-open" data-v="all">Permissions kholo</button><button class="btn sm ghost" data-act="perm-dismiss">Baad me</button></div></div>';
+  var el=$('#banner');if(!el)return;var html='';
+  if(HAS_NATIVE&&!permBannerDismissed&&permsCache&&!permsCache.allGranted){
+    html+='<div class="perm-banner"><div><strong>Permissions pending</strong><br><span class="tiny">Real blocking ke liye 4 permissions ON karo.</span></div><div class="row"><button class="btn sm primary" data-act="perm-open" data-v="all">Setup Permissions</button><button class="btn sm ghost" data-act="perm-dismiss">Later</button></div></div>';
   }
   var it=dueItem();
   if(it){
-    html+='<div class="due"><div><strong>Ab padhne ka time: '+esc(it.title)+'</strong><br><span class="tiny">'+fmtTime(it.time)+' · '+fmtMin(it.dur)+' · '+(it.strict?'Strict':'Flexible')+'</span></div><div class="row"><button class="btn primary" data-act="sch-start" data-id="'+it.id+'">Shuru karo</button><button class="btn" data-act="sch-skip" data-id="'+it.id+'">Aaj nahi</button></div></div>';
+    html+='<div class="due"><div><strong>Study time: '+esc(it.title)+'</strong><br><span class="tiny">'+fmtTime(it.time)+' · '+fmtMin(it.dur)+'</span></div><div class="row"><button class="btn primary sm" data-act="sch-start" data-id="'+it.id+'">Start</button><button class="btn sm" data-act="sch-skip" data-id="'+it.id+'">Skip</button></div></div>';
   }
   el.innerHTML=html;
 }
 function vSchedule(){
   var now=Date.now(),p=S.prefs,list=S.schedule.slice().sort(function(a,b){return schedStart(a)-schedStart(b);});
-  var up=list.filter(function(it){return !it.done&&!it.skip&&schedStart(it).getTime()+it.dur*60000>now;}),past=list.filter(function(it){return up.indexOf(it)<0;}).reverse().slice(0,5);
-  function row(it,isPast){var tag=isPast?(it.done?'<span class="pill ok">Pura hua</span>':it.skip?'<span class="pill plain">Skip</span>':'<span class="pill warn">Chhoot gaya</span>'):'<span class="pill plain">'+relDay(it.date)+'</span>';
-    return '<div class="li"><div><strong>'+esc(it.title)+'</strong>'+(it.ex?' <span class="pill plain">example</span>':'')+'<br><span class="muted tiny">'+fmtDate(it.date)+', '+fmtTime(it.time)+' · '+fmtMin(it.dur)+' · '+KIND_NAME[it.kind]+' · '+(it.strict?'Strict':'Flexible')+'</span></div><div class="row">'+tag+(isPast?'':'<button class="btn sm primary" data-act="sch-start" data-id="'+it.id+'"'+(S.session?' disabled':'')+'>Abhi shuru</button>')+'<button class="btn sm ghost" data-act="sch-del" data-id="'+it.id+'">Hatao</button></div></div>';}
-  return '<div class="stack"><section class="card stack"><h2><span class="hl">Padhai ka schedule</span></h2><p class="muted">Din aur time daalo. Wakt aane par upar banner aayega aur ek tap me timer shuru hoga.</p>'+
-   '<div class="grid2"><label class="fld"><span>Kya padhna hai</span><input type="text" id="sc-title" maxlength="60" placeholder="Jaise: Maths, Integration"></label><label class="fld"><span>Din</span><input type="date" id="sc-date" value="'+todayStr()+'"></label><label class="fld"><span>Time</span><input type="time" id="sc-time" value="18:00"></label>'+
-   '<label class="fld"><span>Kitni der</span><span class="inp"><input type="number" inputmode="numeric" id="sc-dur" min="5" max="600" value="60"><em>min</em></span></label>'+
-   '<label class="fld"><span>Timer</span><select id="sc-kind">'+['pomodoro','manual','stopwatch'].map(function(k){return '<option value="'+k+'"'+(p.kind===k?' selected':'')+'>'+KIND_NAME[k]+'</option>';}).join('')+'</select></label>'+
-   '<label class="fld"><span>Mode</span><select id="sc-strict"><option value="1"'+(p.strict?' selected':'')+'>Strict</option><option value="0"'+(p.strict?'':' selected')+'>Flexible</option></select></label></div><button class="btn primary" data-act="sch-add">Schedule me jodo</button></section>'+
-  '<section class="card stack"><h3>Aane wale</h3><div class="list">'+(up.length?up.map(function(it){return row(it,false);}).join(''):'<p class="muted">Kuch schedule nahi hai.</p>')+'</div></section>'+
-  (past.length?'<section class="card stack"><h3>Beete hue</h3><div class="list">'+past.map(function(it){return row(it,true);}).join('')+'</div></section>':'')+'</div>';
+  var up=list.filter(function(it){return !it.done&&!it.skip&&schedStart(it).getTime()+it.dur*60000>now;});
+  return '<div class="stack"><section class="card stack"><h2>Study Plan</h2>'+
+    '<div class="grid2"><label class="fld"><span>Topic</span><input type="text" id="sc-title" maxlength="60" placeholder="e.g. Calculus"></label>'+
+    '<label class="fld"><span>Date</span><input type="date" id="sc-date" value="'+todayStr()+'"></label>'+
+    '<label class="fld"><span>Time</span><input type="time" id="sc-time" value="18:00"></label>'+
+    '<label class="fld"><span>Duration (min)</span><input type="number" min="5" max="600" id="sc-dur" value="60"></label>'+
+    '<label class="fld"><span>Timer</span><select id="sc-kind">'+['pomodoro','manual','stopwatch'].map(function(k){return '<option value="'+k+'"'+(p.kind===k?' selected':'')+'>'+KIND_NAME[k]+'</option>';}).join('')+'</select></label>'+
+    '<label class="fld"><span>Mode</span><select id="sc-strict"><option value="1" selected>Strict</option><option value="0">Flexible</option></select></label></div>'+
+    '<button class="btn primary" data-act="sch-add">Add to Plan</button></section>'+
+    '<section class="card stack"><h3>Upcoming</h3><div class="list">'+(up.length?up.map(function(it){
+      return '<div class="li"><div><strong>'+esc(it.title)+'</strong><br><span class="muted tiny">'+fmtDate(it.date)+' · '+fmtTime(it.time)+' · '+fmtMin(it.dur)+'</span></div><div class="row"><button class="btn sm primary" data-act="sch-start" data-id="'+it.id+'">Start</button><button class="btn sm ghost" data-act="sch-del" data-id="'+it.id+'">Delete</button></div></div>';
+    }).join(''):'<p class="muted">No upcoming sessions.</p>')+'</div></section></div>';
 }
-function startFromSchedule(it){var p=S.prefs,c={kind:it.kind,strict:it.strict,label:it.title,focusMin:p.focusMin,breakMin:p.breakMin,rounds:p.rounds,target:p.target};
-  if(it.kind==='manual')c.focusMin=Math.min(600,it.dur);if(it.kind==='stopwatch')c.target=it.dur;if(it.kind==='pomodoro')c.rounds=Math.max(1,Math.round(it.dur/30));it.done=true;save();startSession(c);}
 
-/* ---------- views: setup ---------- */
-function permRowHTML(label,desc,on,key){
-  return '<div class="frow"><div><strong>'+label+'</strong> <span class="pill '+(on?'ok':'bad')+'">'+(on?'ON':'OFF')+'</span><br><span class="muted tiny">'+desc+'</span></div>'+
-    '<button class="btn sm '+(on?'ghost':'primary')+'" data-act="perm-open" data-v="'+key+'">'+(on?'Check':'ON karo')+'</button></div>';
-}
-function androidPermissionsCard(){
-  if(!HAS_NATIVE)return '';
-  var pr=nativePermsCache||{usage:false,accessibility:false,overlay:false,notifications:false,allGranted:false};
-  return '<section class="card stack"><div class="row sp"><h3>Android permissions</h3><span class="pill '+(pr.allGranted?'ok':'warn')+'">'+(pr.allGranted?'Sab ON':'Setup baaki')+'</span></div>'+
-    '<div class="list">'+
-    permRowHTML('1. Usage Access','Aaj har app kitne min chala, ye track karne ke liye.',pr.usage,'usage')+
-    permRowHTML('2. Accessibility Service','App aur Reels/Shorts turant block karne ke liye.',pr.accessibility,'accessibility')+
-    permRowHTML('3. Display over other apps','Block screen turant upar dikhane ke liye.',pr.overlay,'overlay')+
-    permRowHTML('4. Notifications','Live screen time notification chalu rakhne ke liye.',pr.notifications,'notifications')+
-    '</div><div class="row"><button class="btn primary sm" data-act="perm-open" data-v="all">Full Permission Guide kholo</button><button class="btn sm" data-act="perm-open" data-v="appinfo">App Info (Restricted Settings)</button></div></section>';
+/* ---------- Setup View ---------- */
+function permRowHTML(label,on,key){
+  return '<div class="frow"><div><strong>'+label+'</strong></div><div class="row"><span class="pill '+(on?'ok':'bad')+'">'+(on?'ON':'OFF')+'</span><button class="btn sm '+(on?'ghost':'primary')+'" data-act="perm-open" data-v="'+key+'">'+(on?'Settings':'Turn ON')+'</button></div></div>';
 }
 function vSetup(){
-  var has=!!S.pw;
-  return '<div class="stack"><h2><span class="hl">Setup aur test</span></h2>'+androidPermissionsCard()+
-  '<section class="card stack"><h3>Password lock</h3><p class="muted">Limit aur emergency dono khatam hone ke baad social apps aur adult sites sirf is password se khulengi. YouTube par ye lagu nahi. Strict focus me password bhi kaam nahi karta.</p>'+
-   (has?'<label class="fld"><span>Purana password</span><input type="password" id="pw-old" autocomplete="off"></label>':'')+
-   '<div class="grid2"><label class="fld"><span>'+(has?'Naya password':'Password banao')+'</span><input type="password" id="pw-new" autocomplete="off" placeholder="Kam se kam 4 akshar"></label><label class="fld"><span>Dobara likho</span><input type="password" id="pw-new2" autocomplete="off"></label></div>'+
-   '<button class="btn primary" data-act="pw-set">'+(has?'Password badlo':'Password lagao')+'</button><p class="note">Sabse mazboot tareeka: ye password kisi bharose wale dost ya ghar waale se set karwao aur tum use mat jaano. Warna lock sirf tab tak hai jab tak tum khud ko rok sako.</p></section>'+
-  '<section class="card stack"><h3>Adult content shield</h3><div class="lay"><div><strong>1. Naam ke rules</strong>Hamesha chalu. Pakke adult shabd turant block.</div><div><strong>2. Local + AI check</strong>Chhupe hue ya ghuma kar likhe naam bhi pakadta hai.</div><div><strong>3. Android app me</strong>Accessibility URL bar scan karta hai aur adult sites turant block karta hai.</div></div>'+
-   '<p class="note warn">Koi bhi filter 100% nahi hota. Isiliye rules, browser scan aur password saath me lagte hain.</p></section>'+
-  '<section class="card stack"><h3>Notification (total screen time)</h3><p class="muted">Android app me ye notification hamesha notification bar me rahegi aur har minute badlegi. Ye uska preview hai.</p><div id="notifwrap2">'+notifHTML()+'</div></section>'+
-  '<section class="card stack"><h3>Test lab: khud check karo</h3><p class="muted">Har feature ko 10 second me jaanchne ke button. Phir Apps tab ke demo phone me kholke dekho.</p>'+
-   '<div class="row"><button class="btn" data-act="lab-limit">Instagram ka limit khatam karo</button><button class="btn" data-act="lab-emg">Uski emergency bhi khatam karo</button><button class="btn" data-act="lab-adult">Adult test bhejo</button><button class="btn" data-act="lab-study">Study test bhejo</button></div>'+
-   '<ol class="muted" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Pehle upar password banao.</li><li>"Instagram ka limit khatam karo", phir "emergency bhi khatam karo" dabao.</li><li>Apps tab me demo phone me Instagram kholo. Password maangna chahiye. Galat password 3 baar daalo to 30 second ka lock lagega.</li><li>Study tab me "xxx video" likhke check karo. Block aana chahiye, aur password se hi khulna chahiye.</li><li>Study me "Apna College DSA lecture" aur phir "CarryMinati roast" check karo. Pehla allowed, doosra blocked. Doosre par apni baat likhke appeal karke dekho.</li><li>Focus tab me Pomodoro chalao: sirf round badal sakte ho.</li></ol></section>'+
-  '<section class="card stack"><h3>Data</h3><p class="muted tiny">Sab kuch is device me save hota hai.</p><button class="btn danger" data-act="reset-all" data-confirm="1">Sab reset karo</button></section></div>';
+  var has=!!S.pw,pr=permsCache||{usage:false,accessibility:false,overlay:false,notifications:false,allGranted:false};
+  var permsCard=HAS_NATIVE?'<section class="card stack"><div class="row sp"><h3>Android Permissions</h3><span class="pill '+(pr.allGranted?'ok':'warn')+'">'+(pr.allGranted?'All Ready':'Incomplete')+'</span></div><div class="list">'+
+    permRowHTML('1. Usage Access',pr.usage,'usage')+
+    permRowHTML('2. Accessibility Service',pr.accessibility,'accessibility')+
+    permRowHTML('3. Display over other apps',pr.overlay,'overlay')+
+    permRowHTML('4. Notifications',pr.notifications,'notifications')+
+    '</div><div class="row"><button class="btn sm primary" data-act="perm-open" data-v="all">Open Guide</button><button class="btn sm ghost" data-act="perm-open" data-v="appinfo">App Info (Restricted Settings)</button></div></section>':'';
+
+  return '<div class="stack"><h2>Setup</h2>'+permsCard+
+    '<section class="card stack"><h3>Password Lock</h3><p class="muted tiny">Limit aur emergency khatam hone ke baad override ke liye (YouTube aur 24/7 Adult Shield par override nahi chalta).</p>'+
+    (has?'<label class="fld"><span>Current password</span><input type="password" id="pw-old" autocomplete="off"></label>':'')+
+    '<div class="grid2"><label class="fld"><span>'+(has?'New password':'Set password')+'</span><input type="password" id="pw-new" autocomplete="off" placeholder="Min 4 chars"></label><label class="fld"><span>Confirm</span><input type="password" id="pw-new2" autocomplete="off"></label></div>'+
+    '<button class="btn primary" data-act="pw-set">'+(has?'Update Password':'Set Password')+'</button></section>'+
+    '<section class="card stack"><div class="row sp"><h3>24/7 Adult Shield</h3><span class="pill ok">Always ON</span></div><p class="muted tiny">Chrome, Brave, Firefox, Opera, Edge aur sabhi browsers + YouTube par adult aur soft-porn queries permanently block rehti hain.</p></section>'+
+    '<section class="card stack"><h3>Optional AI Deep Check (BYOK)</h3><p class="muted tiny">Chaho to apni Gemini API key daal sakte ho (sirf device me save hogi) taaki ambiguous video titles/comments aur deeper queries AI se verify hon.</p>'+
+    '<div class="row"><input type="password" id="ai-key-in" placeholder="Optional Gemini API key" value="'+esc(S.aiKey||'')+'" style="flex:1"><button class="btn sm primary" data-act="save-aikey">Save</button></div></section>'+
+    '<section class="card stack"><div class="row sp"><div><h3>Reset App Data</h3><p class="muted tiny">Saare rules, sessions aur password clear karega.</p></div><button class="btn sm danger" data-act="reset-all" data-confirm="1">Reset</button></div></section></div>';
 }
 
-/* ---------- render ---------- */
-var studyPrefill=null;
+/* ---------- render & events ---------- */
 function render(){
-  var views={timer:function(){return S.session?vRunning():vSetup0();},apps:vApps,study:vStudy,stats:vStats,schedule:vSchedule,setup:vSetup};
+  var views={timer:function(){return S.session?vRunning():vSetup0();},apps:vApps,stats:vStats,schedule:vSchedule,setup:vSetup};
   $('#view').innerHTML=views[route]();
   document.querySelectorAll('.nav a').forEach(function(a){if(a.dataset.r===route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(route==='apps'){renderAppList();renderPhone();}
-  if(route==='timer')paintTimer();
-  if(route==='study'&&studyPrefill){var i=$('#st-name');if(i)i.value=studyPrefill;studyPrefill=null;}
-  paintHeader();paintBanner();paintAI();
+  if(route==='timer'&&S.session)paintFlipTimer();
+  paintHeader();paintBanner();
 }
 function readRoute(){var h=(location.hash||'#timer').slice(1);route=ROUTES.indexOf(h)>=0?h:'timer';}
 
-/* ---------- async actions ---------- */
-async function scanGo(){
-  if(busy)return;var ta=$('#scan-in');if(!ta)return;scanText=ta.value;
-  var seen={},names=scanText.split('\n').map(function(x){return x.trim();}).filter(function(x){var k=x.toLowerCase();if(!x||seen[k])return false;seen[k]=1;return true;}).slice(0,80);
-  if(!names.length){toast('Kam se kam ek app ka naam likho');return;}
-  busy=true;renderAppList();
-  var r=await classifyApps(names);busy=false;scan={rows:r.rows,via:r.via};renderAppList();
-}
-function scanApply(){
-  scan.rows.forEach(function(r){
-    var lim=r.type==='free'?0:Math.max(1,Math.round(r.limit)||30),low=r.name.toLowerCase();
-    var pkg=installedPkgMap[low]||null;
-    var ex=S.apps.filter(function(a){return a.name.toLowerCase()===low;})[0];
-    if(ex){ex.type=r.type;ex.limit=lim;ex.prev=lim||ex.prev||30;if(pkg&&!ex.pkg)ex.pkg=pkg;}
-    else{S.apps.push(mk(uid(),r.name,r.type,lim,!/^youtube/i.test(r.name),pkg));}
-    if(r.type==='limited'&&PARTS[low]){var pn=PARTS[low];if(!S.apps.some(function(a){return a.name===pn;})){S.apps.push(mk(uid(),pn,'short',10,pn!=='YouTube Shorts',pkg));}}
-  });
-  scan=null;save();renderAppList();renderPhone();toast('Apps list update ho gayi');
-}
-async function pwGo(ctx){
-  var inp=$('#pw-'+ctx),msg=$('#pwm-'+ctx);if(!inp)return;
-  if(S.session&&S.session.strict&&S.session.phase==='focus'){toast('Strict focus me override nahi chalta');return;}
-  var r=await pwTry(inp.value);inp.value='';
-  if(!r.ok){if(msg)msg.textContent=r.wait?'Ruko, '+r.wait+' second baad try karo.':'Galat password. '+r.left+' koshish baaki, phir lock lagega.';return;}
-  if(ctx.indexOf('app-')===0){
-    var a=app(ctx.slice(4));if(!a)return;var t=todayStr();S.pwx[t]=S.pwx[t]||{};S.pwx[t][a.id]=(S.pwx[t][a.id]||0)+15;logOver(a.name,'app');save();
-    openApp(a.id);renderAppList();toast(a.name+': 15 min khule');
-  }else if(ctx.indexOf('st-')===0){
-    var it=S.study.items.filter(function(i){return i.id===ctx.slice(3);})[0];if(!it)return;
-    var mins=it.status==='adult'?10:20;it.until=Date.now()+mins*60000;logOver(it.name,'study');save();render();toast(mins+' min ke liye khula');
-  }
-}
 async function pwSet(){
   var o=$('#pw-old'),n=$('#pw-new').value,n2=$('#pw-new2').value;
-  if(S.pw){var r=await pwTry(o?o.value:'');if(!r.ok){toast(r.wait?'Ruko '+r.wait+' second':'Purana password galat hai');return;}}
-  if(n.length<4){toast('Password kam se kam 4 akshar ka rakho');return;}
-  if(n!==n2){toast('Dono password same nahi hain');return;}
-  var salt=uid();S.pw={salt:salt,hash:await pwHash(n,salt)};save();render();toast('Password lag gaya');
+  if(S.pw){var r=await pwTry(o?o.value:'');if(!r.ok){toast(r.wait?'Ruko '+r.wait+'s':'Purana password galat hai');return;}}
+  if(n.length<4){toast('Minimum 4 characters chahiye');return;}
+  if(n!==n2){toast('Passwords match nahi hue');return;}
+  var salt=uid();S.pw={salt:salt,hash:await pwHash(n,salt)};save();render();toast('Password saved');
 }
 
-/* ---------- events ---------- */
+function shortMetaForApp(name,pkg){
+  var p=(pkg||'').toLowerCase();
+  if(p.indexOf('youtube')>=0||/^youtube/i.test(name))return {id:'yts',name:'YouTube Shorts',pw:false};
+  if(p.indexOf('instagram')>=0||/^instagram/i.test(name))return {id:'igr',name:'Instagram Reels',pw:true};
+  if(p.indexOf('snapchat')>=0||/^snapchat/i.test(name))return {id:'snr',name:'Snapchat Spotlight',pw:true};
+  if(p.indexOf('facebook')>=0||/^facebook/i.test(name))return {id:'fbr',name:'Facebook Reels',pw:true};
+  return {id:uid(),name:name+' Shorts',pw:true};
+}
+function addAppEntry(name,pkg,type,limit){
+  var pw=!/^youtube/i.test(name);
+  S.apps.push({id:uid(),name:name,pkg:pkg||null,type:type,limit:type==='free'?0:limit,prev:limit||30,pw:pw});
+}
+
 function act(name,d){
   var a,p=S.prefs;
   switch(name){
@@ -917,49 +770,62 @@ function act(name,d){
     case 'end-session':finish(true);break;
     case 'stop-sw':a=S.session;if(!a)break;if(!a.strict&&a.cfg.target>0&&Date.now()-a.phaseStart<a.cfg.target*60000)openGiveUp();else finish(true);break;
     case 'skip-break':a=S.session;if(!a)break;if(a.kind==='manual'){a.phase='done';finish(true);}else{a.round++;startPhase('focus',a.cfg.focusMin,Date.now());}break;
-    case 'open-app':openApp(d.id);break;
-    case 'close-app':stopSim();sim={mode:'home',id:null};renderPhone();refreshList();break;
-    case 'skip5':a=sim.id?app(sim.id):null;if(!a)break;var st=appStatus(a);addUsage(a.id,st.state==='open'&&st.left!==Infinity?Math.min(5,st.left):5);
-      if(appStatus(a).state!=='open'){stopSim();sim={mode:'blocked',id:a.id};}renderPhone();refreshList();paintNotif();break;
-    case 'emergency':a=app(d.id);if(!a)break;var cur=emergToday(a.id),v=Number(d.v);if(cur+v>20){toast('Emergency me aaj 20 min se zyada nahi milta');break;}
-      var t=todayStr();S.emerg[t]=S.emerg[t]||{};S.emerg[t][a.id]=cur+v;save();if(appStatus(a).state==='open')openApp(a.id);else renderPhone();toast('+'+v+' min emergency mila');refreshList();break;
-    case 'add-app':var nm=$('#add-name').value.trim(),ty=$('#add-type').value,lm=Math.max(0,Math.min(600,Math.round(Number($('#add-limit').value)||0)));
-      if(!nm){toast('App ka naam likho');break;}S.apps.push(mk(uid(),nm,ty,ty==='free'?0:lm,!/^youtube/i.test(nm),installedPkgMap[nm.toLowerCase()]||null));save();renderAppList();renderPhone();toast(nm+' jud gaya');break;
-    case 'del-app':S.apps=S.apps.filter(function(x){return x.id!==d.id;});if(sim.id===d.id){stopSim();sim={mode:'home',id:null};}save();renderAppList();renderPhone();break;
-    case 'to-limited':a=app(d.id);if(a){a.type='limited';a.limit=a.prev||30;save();renderAppList();renderPhone();}break;
-    case 'scan-go':scanGo();break;
-    case 'scan-phone':scanText=loadInstalledAppsText();renderAppList();toast('Phone ke apps load ho gaye');break;
-    case 'scan-apply':scanApply();break;
-    case 'scan-cancel':scan=null;renderAppList();break;
-    case 'pw-go':pwGo(d.ctx);break;
-    case 'pw-set':pwSet();break;
-    case 'st-kind':studyKind=d.v;studyRes=null;render();break;
-    case 'study-check':studyCheck();break;
-    case 'appeal':studyAppeal(d.id);break;
-    case 'del-study':S.study.items=S.study.items.filter(function(x){return x.id!==d.id;});if(studyRes&&studyRes.id===d.id)studyRes=null;save();render();break;
-    case 'period':statPeriod=d.v;render();break;
-    case 'drop-sample':S.sample=false;save();render();toast('Sample data hat gaya');break;
-    case 'sch-add':var ti=$('#sc-title').value.trim()||'Padhai',dt=$('#sc-date').value,tm=$('#sc-time').value,du=Math.max(5,Math.min(600,Math.round(Number($('#sc-dur').value)||60)));
-      if(!dt||!tm){toast('Din aur time chuno');break;}S.schedule.push({id:uid(),title:ti,date:dt,time:tm,dur:du,kind:$('#sc-kind').value,strict:$('#sc-strict').value==='1'});save();render();toast('Schedule me jud gaya');break;
+    case 'apps-mode':appsMode=d.v;render();break;
+    case 'apply-auto':
+      var cnt=0;
+      installedApps.forEach(function(it){
+        if(autoChecked[it.pkg]&&!S.apps.some(function(x){return x.pkg===it.pkg;})){
+          addAppEntry(it.name,it.pkg,'limited',30);cnt++;
+          if(it.hasShortSection){
+            var sm=shortMetaForApp(it.name,it.pkg);
+            if(!S.apps.some(function(x){return x.id===sm.id;}))S.apps.push({id:sm.id,name:sm.name,pkg:it.pkg,type:'short',limit:10,prev:10,pw:sm.pw});
+          }
+        }
+      });
+      initAutoChecked();save();render();toast(cnt?cnt+' apps added':'Koi app select nahi kiya');break;
+    case 'pick-app':
+      if(!S.apps.some(function(x){return x.pkg===d.pkg&&x.type!=='short';})){
+        addAppEntry(d.name,d.pkg,'limited',30);save();render();toast(d.name+' added (30m limit)');
+      }break;
+    case 'pick-short':
+      var sm2=shortMetaForApp(d.name,d.pkg);
+      if(!S.apps.some(function(x){return x.pkg===d.pkg&&x.type==='short';})){
+        S.apps.push({id:sm2.id,name:sm2.name,pkg:d.pkg,type:'short',limit:10,prev:10,pw:sm2.pw});save();render();toast(sm2.name+' added (10m limit)');
+      }break;
+    case 'del-app':S.apps=S.apps.filter(function(x){return x.id!==d.id;});save();render();break;
+    case 'period':statPeriod=d.v;syncNativeUsageAndPerms();render();break;
+    case 'sch-add':
+      var ti=$('#sc-title').value.trim()||'Study',dt=$('#sc-date').value,tm=$('#sc-time').value,du=Math.max(5,Math.min(600,Math.round(Number($('#sc-dur').value)||60)));
+      if(!dt||!tm){toast('Date aur time chuno');break;}
+      S.schedule.push({id:uid(),title:ti,date:dt,time:tm,dur:du,kind:$('#sc-kind').value,strict:$('#sc-strict').value==='1'});save();render();toast('Added to plan');break;
     case 'sch-del':S.schedule=S.schedule.filter(function(x){return x.id!==d.id;});save();render();break;
     case 'sch-skip':S.schedule.forEach(function(x){if(x.id===d.id)x.skip=true;});save();render();break;
-    case 'sch-start':if(S.session){toast('Pehle chal raha session khatam karo');break;}S.schedule.forEach(function(x){if(x.id===d.id)startFromSchedule(x);});break;
+    case 'sch-start':
+      if(S.session){toast('Pehle chal raha session finish karo');break;}
+      S.schedule.forEach(function(x){
+        if(x.id===d.id){
+          var c={kind:x.kind,strict:x.strict,label:x.title,focusMin:p.focusMin,breakMin:p.breakMin,rounds:p.rounds,target:p.target};
+          if(x.kind==='manual')c.focusMin=Math.min(600,x.dur);
+          if(x.kind==='stopwatch')c.target=x.dur;
+          if(x.kind==='pomodoro')c.rounds=Math.max(1,Math.round(x.dur/30));
+          x.done=true;save();startSession(c);
+        }
+      });break;
+    case 'pw-set':pwSet();break;
+    case 'save-aikey':S.aiKey=($('#ai-key-in').value||'').trim();save();toast('Saved');break;
     case 'perm-open':if(HAS_NATIVE){try{window.AndroidBridge.openPermission(d.v||'all');}catch(e){}}break;
     case 'perm-dismiss':permBannerDismissed=true;paintBanner();break;
-    case 'lab-limit':a=app('insta')||S.apps.filter(function(x){return x.type==='limited';})[0];if(!a)break;
-      var need=a.limit+emergToday(a.id)+pwxToday(a.id)-usedOn(a,todayStr());if(need>0)addUsage(a.id,need);toast(a.name+' ka limit khatam');render();break;
-    case 'lab-emg':a=app('insta')||S.apps.filter(function(x){return x.type==='limited';})[0];if(!a)break;
-      var tt=todayStr();S.emerg[tt]=S.emerg[tt]||{};S.emerg[tt][a.id]=20;
-      var n2=a.limit+20+pwxToday(a.id)-usedOn(a,tt);if(n2>0)addUsage(a.id,n2);save();toast('Emergency bhi khatam');render();break;
-    case 'lab-adult':studyKind='web';studyRes=null;studyPrefill='xxx video';location.hash='#study';if(route==='study')render();break;
-    case 'lab-study':studyKind='yt';studyRes=null;studyPrefill='CarryMinati roast';location.hash='#study';if(route==='study')render();break;
-    case 'reset-all':try{localStorage.removeItem(LS);}catch(e){}S=defaults();stopSim();sim={mode:'home',id:null};scan=null;studyRes=null;lastResult=null;save();render();toast('Sab reset ho gaya');break;
+    case 'reset-all':try{localStorage.removeItem(LS);}catch(e){}S=defaults();prevClockDigits=[];lastResult=null;save();initAutoChecked();render();toast('Reset complete');break;
   }
 }
+
 document.addEventListener('click',function(e){
   var b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
   if(b.dataset.confirm&&!b.dataset.armed){b.dataset.armed='1';var old=b.textContent;b.textContent='Pakka?';setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.textContent=old;}},3000);return;}
   act(b.dataset.act,b.dataset);
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='app-search'){appSearch=e.target.value;render();var el=$('#app-search');if(el){el.focus();el.setSelectionRange(appSearch.length,appSearch.length);}}
 });
 document.addEventListener('change',function(e){
   var t=e.target,a;
@@ -967,25 +833,29 @@ document.addEventListener('change',function(e){
     if(t.type==='number'){var mn=Number(t.min),mx=Number(t.max),v=Math.round(Number(t.value));if(isNaN(v))v=mn;v=Math.max(mn,Math.min(mx,v));t.value=v;S.prefs[k]=v;}else S.prefs[k]=t.value;
     save();var pl=$('#plan');if(pl)pl.textContent=planText();return;}
   if(t.dataset.goal){S.goal=t.value;save();return;}
-  if(t.dataset.scan&&scan){var r=scan.rows[Number(t.dataset.i)];if(r){if(t.dataset.scan==='type'){r.type=t.value;if(r.type==='free')r.limit=0;else if(!r.limit)r.limit=30;}else r.limit=Math.max(0,Math.min(600,Math.round(Number(t.value))||0));renderAppList();}return;}
   var n=t.dataset.act;if(!n)return;
-  if(n==='limit'){a=app(t.dataset.id);if(a){var v2=Math.max(1,Math.min(600,Math.round(Number(t.value))||1));a.limit=v2;a.prev=v2;save();renderAppList();renderPhone();}}
-  else if(n==='toggle-block'){a=app(t.dataset.id);if(a){if(t.checked){a.prev=a.limit||a.prev||30;a.limit=0;}else a.limit=a.prev||30;save();renderAppList();renderPhone();}}
-  else if(n==='toggle-pw'){a=app(t.dataset.id);if(a){a.pw=t.checked;save();renderAppList();}}
-  else if(n==='set-type'){a=app(t.dataset.id);if(a){a.type=t.value;if(a.type==='free')a.limit=0;else if(a.limit===0)a.limit=a.prev||30;save();renderAppList();renderPhone();}}
-  else if(n==='study-toggle'){S.study.on=t.checked;save();render();}
+  if(n==='auto-chk'){autoChecked[t.dataset.pkg]=t.checked;return;}
+  if(n==='study-manual'){S.study.on=t.checked;save();paintHeader();return;}
+  if(n==='study-auto'){S.study.autoOnFocus=t.checked;save();paintHeader();return;}
+  if(n==='sg-counter'){S.scrollGuard.scrollCounterOn=t.checked;save();return;}
+  if(n==='sg-doom'){S.scrollGuard.doomScrollOn=t.checked;save();render();return;}
+  if(n==='sg-mode'){S.scrollGuard.doomMode=t.value;save();return;}
+  if(n==='sg-thresh'){S.scrollGuard.doomThreshold=Math.max(3,Math.min(50,Math.round(Number(t.value)||8)));save();return;}
+  if(n==='limit'){a=app(t.dataset.id);if(a){var v2=Math.max(0,Math.min(600,Math.round(Number(t.value))||0));a.limit=v2;if(v2>0)a.prev=v2;save();render();}}
+  else if(n==='toggle-pw'){a=app(t.dataset.id);if(a){a.pw=t.checked;save();}}
+  else if(n==='set-type'){a=app(t.dataset.id);if(a){a.type=t.value;if(a.type==='free')a.limit=0;else if(a.limit===0)a.limit=a.prev||30;save();render();}}
 });
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&$('#overlay').firstChild)$('#overlay').innerHTML='';
-  if(e.key==='Enter'&&e.target.type==='password'&&e.target.id.indexOf('pw-')===0){var b=e.target.parentNode.querySelector('button[data-act="pw-go"]');if(b)b.click();}
-});
-window.addEventListener('hashchange',function(){readRoute();syncNativeFromAndroid();render();});
+window.addEventListener('hashchange',function(){readRoute();syncNativeUsageAndPerms();render();});
 window.addEventListener('beforeunload',function(e){if(S.session&&S.session.strict){e.preventDefault();e.returnValue='';}});
-readRoute();syncNativeFromAndroid();render();initAI();
+
+loadInstalledApps();
+readRoute();
+syncNativeUsageAndPerms();
+render();
 setInterval(tick,250);
 setInterval(paintBanner,20000);
-if(HAS_NATIVE)setInterval(function(){syncNativeFromAndroid();paintHeader();refreshList();},15000);
+if(HAS_NATIVE)setInterval(function(){syncNativeUsageAndPerms();if(route==='stats')render();else paintHeader();},15000);
 })();
 </script>
-
-</body></html>
+</body>
+</html>

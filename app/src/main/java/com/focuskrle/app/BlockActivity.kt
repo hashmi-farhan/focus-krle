@@ -11,8 +11,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import com.focuskrle.app.blocker.BlockerAccessibilityService
+import com.focuskrle.app.blocker.DoomOverlayManager
 import com.focuskrle.app.blocker.PasswordVerifier
 import com.focuskrle.app.blocker.PasswordVerifyResult
+import com.focuskrle.app.blocker.ShortVideoDetector
 import com.focuskrle.app.data.BlockReason
 import com.focuskrle.app.data.DateUtil
 import com.focuskrle.app.data.FocusPreferences
@@ -24,11 +27,13 @@ class BlockActivity : AppCompatActivity() {
 
     private var appId: String = ""
     private var appName: String = ""
+    private var targetPkg: String = ""
     private var reason: BlockReason = BlockReason.DAILY_LIMIT
     private var usedMin: Int = 0
     private var limitMin: Int = 0
     private var allowPassword: Boolean = true
     private var isShortVideo: Boolean = false
+    private var detailText: String = ""
 
     private var lockTimer: CountDownTimer? = null
 
@@ -48,6 +53,7 @@ class BlockActivity : AppCompatActivity() {
     private lateinit var tvPwError: TextView
     private lateinit var btnUnlockPassword: Button
     private lateinit var tvNoPasswordNotice: TextView
+    private lateinit var btnSafeReturn: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -107,17 +113,20 @@ class BlockActivity : AppCompatActivity() {
         tvPwError = findViewById(R.id.tvPwError)
         btnUnlockPassword = findViewById(R.id.btnUnlockPassword)
         tvNoPasswordNotice = findViewById(R.id.tvNoPasswordNotice)
+        btnSafeReturn = findViewById(R.id.btnSafeReturn)
     }
 
     private fun readExtras(intent: Intent) {
         appId = intent.getStringExtra(EXTRA_APP_ID).orEmpty()
         appName = intent.getStringExtra(EXTRA_APP_NAME) ?: "App"
+        targetPkg = intent.getStringExtra(EXTRA_PACKAGE_NAME).orEmpty()
         val reasonName = intent.getStringExtra(EXTRA_REASON) ?: BlockReason.DAILY_LIMIT.name
         reason = runCatching { BlockReason.valueOf(reasonName) }.getOrDefault(BlockReason.DAILY_LIMIT)
         usedMin = intent.getIntExtra(EXTRA_USED_MIN, 0)
         limitMin = intent.getIntExtra(EXTRA_LIMIT_MIN, 0)
         allowPassword = intent.getBooleanExtra(EXTRA_ALLOW_PASSWORD, true)
         isShortVideo = intent.getBooleanExtra(EXTRA_IS_SHORT_VIDEO, false)
+        detailText = intent.getStringExtra(EXTRA_DETAIL_TEXT).orEmpty()
     }
 
     private fun setupActions() {
@@ -133,6 +142,12 @@ class BlockActivity : AppCompatActivity() {
 
         btnUnlockPassword.setOnClickListener { tryPasswordUnlock() }
 
+        btnSafeReturn.setOnClickListener {
+            val mode = if (ShortVideoDetector.isYouTubePackage(targetPkg)) "yt_home" else "browser_safe"
+            BlockerAccessibilityService.requestSafeEscape(targetPkg, mode)
+            finish()
+        }
+
         findViewById<Button>(R.id.btnGoHome).setOnClickListener { goToHomeScreen() }
         findViewById<Button>(R.id.btnOpenApp).setOnClickListener {
             startActivity(
@@ -147,9 +162,13 @@ class BlockActivity : AppCompatActivity() {
     private fun renderUi() {
         tvAppName.text = appName
         val goal = prefs.getGoal()
-        val randomQuote = QUOTES.random()
+        val randomQuote = if (reason == BlockReason.DOOM_SCROLL) {
+            DoomOverlayManager.DOOM_QUOTES.random()
+        } else {
+            QUOTES.random()
+        }
         tvQuote.text = if (goal.isNotEmpty()) {
-            "$randomQuote\n\nTera goal: $goal"
+            "$randomQuote\n\nGoal: $goal"
         } else {
             randomQuote
         }
@@ -157,28 +176,69 @@ class BlockActivity : AppCompatActivity() {
         layoutEmergency.visibility = View.GONE
         layoutPassword.visibility = View.GONE
         tvNoPasswordNotice.visibility = View.GONE
+        btnSafeReturn.visibility = View.GONE
+
+        val isYouTube = ShortVideoDetector.isYouTubePackage(targetPkg)
+        val isBrowser = targetPkg.isNotEmpty() && ShortVideoDetector.isBrowserPackage(this, targetPkg)
 
         when (reason) {
             BlockReason.STRICT_FOCUS -> {
                 tvBadge.text = "STRICT FOCUS"
-                tvReason.text = "Strict focus session chal raha hai. Timer khatam hone tak $appName lock rahega."
+                tvReason.text = "Strict focus session active. $appName timer khatam hone tak lock hai."
                 val session = prefs.getSession()
                 tvUsageInfo.text = if (session != null && session.label.isNotBlank()) {
-                    "Padhai: ${session.label}"
+                    "Topic: ${session.label}"
                 } else {
-                    "Koi emergency ya password override nahi chalega."
+                    "Strict session me emergency ya password override nahi chalega."
                 }
             }
+
             BlockReason.FULL_BLOCK -> {
-                tvBadge.text = "POORA BLOCK"
-                tvReason.text = "$appName ko poori tarah block kiya gaya hai (daily limit 0 min)."
-                tvUsageInfo.text = "Ise apps list me jaakar hi badal sakte ho."
+                tvBadge.text = "BLOCKED"
+                tvReason.text = "$appName block hai (limit 0 min)."
+                tvUsageInfo.text = "Apps tab me jaakar limit badal sakte ho."
+                if (isShortVideo && isYouTube) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "YouTube Home pe wapas jao"
+                }
             }
+
             BlockReason.ADULT_CONTENT -> {
-                tvBadge.text = "ADULT SHIELD"
-                tvReason.text = "Adult/explicit content pakda gaya. Ye browser tab block kiya gaya hai."
-                tvUsageInfo.text = "Study mode & Adult shield chalu hai."
+                tvBadge.text = "ADULT SHIELD ACTIVATED"
+                tvReason.text = "Adult / inappropriate content 24/7 permanently blocked hai."
+                tvUsageInfo.text = detailText.ifEmpty { "Ye content 1 min ke liye bhi unlock nahi ho sakta." }
+                if (isYouTube) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "YouTube Home pe wapas jao"
+                } else if (isBrowser) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "Safe Search pe wapas jao"
+                }
             }
+
+            BlockReason.STUDY_IRRELEVANT -> {
+                tvBadge.text = "STUDY MODE ACTIVE"
+                tvReason.text = detailText.ifEmpty { "Ye content study / goal ke relevant nahi laga." }
+                tvUsageInfo.text = "Padhai wale videos / searches chalu rahenge."
+                if (isYouTube) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "YouTube Home pe wapas jao"
+                } else if (isBrowser) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "Safe Search pe wapas jao"
+                }
+            }
+
+            BlockReason.DOOM_SCROLL -> {
+                tvBadge.text = "DOOM SCROLL GUARD"
+                tvReason.text = detailText.ifEmpty { "Continuous scrolling detected. Break lo aur focus karo." }
+                tvUsageInfo.text = "Sitting scrolls: $usedMin / $limitMin"
+                if (isYouTube) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "YouTube Home pe wapas jao"
+                }
+            }
+
             BlockReason.DAILY_LIMIT, BlockReason.SHORT_LIMIT -> {
                 tvBadge.text = if (isShortVideo) "REELS / SHORTS LIMIT" else "DAILY LIMIT"
                 tvReason.text = if (isShortVideo) {
@@ -186,7 +246,12 @@ class BlockActivity : AppCompatActivity() {
                 } else {
                     "$appName ka aaj ka daily limit khatam ho gaya."
                 }
-                tvUsageInfo.text = "Aaj use: ${DateUtil.formatMinutes(usedMin)} / ${DateUtil.formatMinutes(limitMin)}"
+                tvUsageInfo.text = "Used today: ${DateUtil.formatMinutes(usedMin)} / ${DateUtil.formatMinutes(limitMin)}"
+
+                if (isShortVideo && isYouTube) {
+                    btnSafeReturn.visibility = View.VISIBLE
+                    btnSafeReturn.text = "YouTube Home pe wapas jao (Shorts chhodo)"
+                }
 
                 val emergUsed = prefs.getEmergencyMinutesToday(appId)
                 val rem = (FocusPreferences.MAX_EMERGENCY_MIN_PER_DAY - emergUsed).coerceAtLeast(0)
@@ -206,12 +271,12 @@ class BlockActivity : AppCompatActivity() {
                     } else {
                         tvNoPasswordNotice.visibility = View.VISIBLE
                         tvNoPasswordNotice.text =
-                            "Emergency khatam. Password set nahi hai, isliye override band hai. Setup tab me password lagao."
+                            "Emergency khatam. Setup me password set nahi hai."
                     }
                 } else {
                     tvNoPasswordNotice.visibility = View.VISIBLE
                     tvNoPasswordNotice.text =
-                        "Emergency khatam. $appName par password override band hai — ab kal khulega."
+                        "Emergency khatam. $appName par password override band hai."
                 }
             }
         }
@@ -243,14 +308,16 @@ class BlockActivity : AppCompatActivity() {
                 tvPwError.visibility = View.GONE
                 prefs.addPasswordExtraMinutesToday(appId, appName, 15)
                 FocusMonitorService.startOrRefresh(this)
-                Toast.makeText(this, "$appName: +15 min khule", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "$appName: +15 min unlocked", Toast.LENGTH_SHORT).show()
                 finish()
             }
+
             is PasswordVerifyResult.Wrong -> {
                 etPassword.setText("")
                 tvPwError.visibility = View.VISIBLE
-                tvPwError.text = "Galat password. ${result.attemptsLeft} koshish baaki, phir 30s lock lagega."
+                tvPwError.text = "Galat password. ${result.attemptsLeft} try baaki, phir 30s lock."
             }
+
             is PasswordVerifyResult.Locked -> {
                 etPassword.setText("")
                 startLockCountdown(result.waitSeconds * 1000L)
@@ -279,7 +346,7 @@ class BlockActivity : AppCompatActivity() {
         lockTimer = object : CountDownTimer(durationMs, 1000L) {
             override fun onTick(millisUntilFinished: Long) {
                 val sec = ((millisUntilFinished + 999L) / 1000L).toInt().coerceAtLeast(1)
-                tvPwError.text = "3 galat try! Ruko, $sec second baad try karo."
+                tvPwError.text = "3 galat try! $sec second baad try karo."
             }
 
             override fun onFinish() {
@@ -311,15 +378,14 @@ class BlockActivity : AppCompatActivity() {
         const val EXTRA_LIMIT_MIN = "limit_min"
         const val EXTRA_ALLOW_PASSWORD = "allow_password"
         const val EXTRA_IS_SHORT_VIDEO = "is_short_video"
+        const val EXTRA_DETAIL_TEXT = "detail_text"
 
         private val QUOTES = listOf(
-            "Aaj jo 25 minute tu scroll me phenk raha hai, wahi 25 minute tere future ki salary me se kat rahe hain.",
             "Reels kal bhi wahi rahengi. Tera exam kal wahi nahi rahega.",
             "Tera phone tujhe kabhi thank you nahi bolega. Teri mehnat bolegi.",
-            "Das saal baad tujhe ye yaad nahi hoga ki kitni reels dekhi. Ye zaroor yaad hoga ki tune kya chhoda.",
-            "Tere ghar walon ne jo paisa lagaya hai, wo scroll karne ke liye nahi lagaya.",
             "Jo tu aaj nahi padhega, kal koi aur padh kar tujhse aage nikal jayega.",
-            "Bore hona sign hai ki dimag ko dopamine ki aadat lagi hai. Baithe reh, wo aadat tutegi."
+            "Bore hona sign hai ki dimag ko dopamine ki aadat lagi hai. Baithe reh, wo tutegi.",
+            "Abhi ka focus thoda mushkil hai, par backlog ka pachtawa usse kai zyada bhari hota hai."
         )
     }
 }

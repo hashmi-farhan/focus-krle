@@ -69,14 +69,31 @@ class FocusMonitorService : Service() {
 
     private fun buildNotification(): Notification {
         val summary = usageTracker.getScreenTimeSummary()
-        val totalText = DateUtil.formatMinutes(summary.totalMinutes)
-        val topText = if (summary.topAppMinutes > 0) {
-            "${summary.topAppName} (${DateUtil.formatMinutes(summary.topAppMinutes)})"
+        val totalText = DateUtil.formatDurationSeconds(summary.totalSeconds)
+        val topText = if (summary.topAppSeconds > 0L) {
+            "${summary.topAppName} (${DateUtil.formatDurationSeconds(summary.topAppSeconds)})"
         } else {
-            "No top app"
+            "No usage yet"
         }
         val focusText = DateUtil.formatMinutes(summary.focusMinutes)
         val contentLine = "Today's screen time: $totalText · $topText · focus $focusText"
+
+        val inboxStyle = NotificationCompat.InboxStyle()
+            .setBigContentTitle("Screen time today: $totalText · Focus: $focusText")
+
+        if (summary.topAppsList.isEmpty()) {
+            inboxStyle.addLine("Grant Usage Access to track app-by-app time.")
+        } else {
+            for ((name, sec) in summary.topAppsList) {
+                inboxStyle.addLine("$name — ${DateUtil.formatDurationSeconds(sec)}")
+            }
+        }
+
+        val scrollCfg = prefs.getScrollGuardConfig()
+        if (scrollCfg.scrollCounterOn) {
+            val scrolls = prefs.getTodayScrollCountTotal()
+            inboxStyle.addLine("Reels / Shorts scrolled today: $scrolls")
+        }
 
         val openIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -89,19 +106,22 @@ class FocusMonitorService : Service() {
         )
 
         val session = prefs.getSession()
-        val title = if (session != null && session.isActiveFocus()) {
-            val labelPart = if (session.label.isNotBlank()) " · ${session.label}" else ""
-            if (session.strict) "focuskrle · Strict focus ON$labelPart"
-            else "focuskrle · Focus ON$labelPart"
-        } else {
-            "focuskrle"
+        val studyOn = prefs.isStudyModeEffectivelyActive()
+        val title = when {
+            session != null && session.isActiveFocus() -> {
+                val labelPart = if (session.label.isNotBlank()) " · ${session.label}" else ""
+                if (session.strict) "focuskrle · Strict Focus ON$labelPart"
+                else "focuskrle · Focus ON$labelPart"
+            }
+            studyOn -> "focuskrle · Study Mode ON"
+            else -> "focuskrle"
         }
 
         return NotificationCompat.Builder(this, FocusApp.CHANNEL_MONITOR_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(contentLine)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(contentLine))
+            .setStyle(inboxStyle)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
@@ -122,7 +142,6 @@ class FocusMonitorService : Service() {
             try {
                 ContextCompat.startForegroundService(context, intent)
             } catch (_: Exception) {
-                // On Android 12+ background restrictions may defer start until foregrounded
             }
         }
     }

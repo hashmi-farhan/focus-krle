@@ -34,7 +34,7 @@
             android:gravity="center"
             android:text="Instagram"
             android:textColor="@color/ink"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
@@ -230,10 +230,23 @@
             android:visibility="gone" />
 
         <Button
+            android:id="@+id/btnSafeReturn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_button_secondary"
+            android:text="YouTube Home pe wapas jao"
+            android:textAllCaps="false"
+            android:textColor="@color/ink"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/btnGoHome"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="14dp"
             android:background="@drawable/bg_button_primary"
             android:text="Home screen pe jao"
             android:textAllCaps="false"

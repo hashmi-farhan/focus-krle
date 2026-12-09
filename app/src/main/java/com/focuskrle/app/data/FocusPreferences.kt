@@ -97,11 +97,48 @@ class FocusPreferences(context: Context) {
     fun getGoal(): String = readRoot()?.optString("goal", "")?.trim().orEmpty()
 
     @Synchronized
-    fun isStudyShieldOn(): Boolean {
-        val root = readRoot() ?: return true
-        val study = root.optJSONObject("study") ?: return true
-        return study.optBoolean("on", true)
+    fun getStudyModeConfig(): StudyModeConfig {
+        val root = readRoot() ?: return StudyModeConfig(manualOn = false, autoOnFocus = true)
+        val study = root.optJSONObject("study")
+            ?: return StudyModeConfig(manualOn = false, autoOnFocus = true)
+        return StudyModeConfig(
+            manualOn = study.optBoolean("on", false),
+            autoOnFocus = study.optBoolean("autoOnFocus", true)
+        )
     }
+
+    @Synchronized
+    fun isStudyModeEffectivelyActive(): Boolean {
+        val cfg = getStudyModeConfig()
+        return cfg.isEffectivelyActive(getSession())
+    }
+
+    @Synchronized
+    fun getScrollGuardConfig(): ScrollGuardConfig {
+        val root = readRoot() ?: return ScrollGuardConfig(
+            scrollCounterOn = true,
+            doomScrollOn = true,
+            doomMode = "banner",
+            doomThreshold = 8
+        )
+        val sg = root.optJSONObject("scrollGuard")
+            ?: return ScrollGuardConfig(
+                scrollCounterOn = true,
+                doomScrollOn = true,
+                doomMode = "banner",
+                doomThreshold = 8
+            )
+        return ScrollGuardConfig(
+            scrollCounterOn = sg.optBoolean("scrollCounterOn", true),
+            doomScrollOn = sg.optBoolean("doomScrollOn", true),
+            doomMode = sg.optString("doomMode", "banner"),
+            doomThreshold = sg.optInt("doomThreshold", 8).coerceIn(3, 50)
+        )
+    }
+
+    @Synchronized
+    fun getOptionalAiKey(): String =
+        readRoot()?.optString("aiKey", "")?.trim().orEmpty()
 
     @Synchronized
     fun getPasswordConfig(): PasswordConfig? {
@@ -184,10 +221,70 @@ class FocusPreferences(context: Context) {
     }
 
     @Synchronized
-    fun getShortVideoMinutesToday(appId: String): Int {
+    fun getShortVideoSecondsToday(appId: String): Int {
         val today = DateUtil.todayStr()
-        val sec = prefs.getInt("short_sec_${today}_$appId", 0)
-        return sec / 60
+        return prefs.getInt("short_sec_${today}_$appId", 0)
+    }
+
+    @Synchronized
+    fun getShortVideoMinutesToday(appId: String): Int =
+        getShortVideoSecondsToday(appId) / 60
+
+    @Synchronized
+    fun incrementScrollCount(appKey: String): Int {
+        val today = DateUtil.todayStr()
+        val key = "scroll_cnt_${today}_$appKey"
+        val totalKey = "scroll_cnt_total_$today"
+        val next = prefs.getInt(key, 0) + 1
+        val nextTotal = prefs.getInt(totalKey, 0) + 1
+        prefs.edit()
+            .putInt(key, next)
+            .putInt(totalKey, nextTotal)
+            .apply()
+        return nextTotal
+    }
+
+    @Synchronized
+    fun getTodayScrollCountTotal(): Int =
+        prefs.getInt("scroll_cnt_total_${DateUtil.todayStr()}", 0)
+
+    @Synchronized
+    fun getTodayScrollCountMap(): Map<String, Int> {
+        val today = DateUtil.todayStr()
+        val prefix = "scroll_cnt_${today}_"
+        val out = HashMap<String, Int>()
+        for ((k, v) in prefs.all) {
+            if (k.startsWith(prefix) && v is Int && v > 0) {
+                out[k.removePrefix(prefix)] = v
+            }
+        }
+        return out
+    }
+
+    @Synchronized
+    fun cacheDailyPkgSeconds(date: String, pkgSeconds: Map<String, Long>) {
+        val obj = JSONObject()
+        for ((pkg, sec) in pkgSeconds) {
+            if (sec > 0L) obj.put(pkg, sec)
+        }
+        prefs.edit().putString("daily_usage_cache_$date", obj.toString()).apply()
+    }
+
+    @Synchronized
+    fun getCachedDailyPkgSeconds(date: String): Map<String, Long>? {
+        val raw = prefs.getString("daily_usage_cache_$date", null) ?: return null
+        return try {
+            val obj = JSONObject(raw)
+            val out = HashMap<String, Long>(obj.length())
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                out[k] = obj.optLong(k, 0L)
+            }
+            out
+        } catch (_: Exception) {
+            null
+        }
     }
 
     @Synchronized
